@@ -582,13 +582,15 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 .s-life__text { background: #fff; padding: clamp(32px, 4vw, 64px) clamp(28px, 4vw, 64px) 0 0; margin-left: calc(-1 * var(--s-margin)); padding-left: var(--s-margin); }
 .s-life__title { font-size: clamp(2.4rem, 1.2rem + 4vw, 5.6rem); line-height: 0.95; margin-bottom: 28px; max-width: 11ch; }
 .s-life__quote { margin: 0; padding-top: 24px; border-top: 1px solid var(--s-line); font-family: var(--s-display); font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; max-width: 24ch; }
-.s-life__second { margin: clamp(160px, 18vw, 280px) 0 0; }
-.s-life__second img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+/* landscape, left edge aligned with the main picture's visible edge (= right edge of the white text box), bleeds to the page edge */
+.s-life__second { position: relative; margin: clamp(160px, 18vw, 280px) calc(-1 * var(--s-margin)) 0 calc(-1 * clamp(32px, 6vw, 112px)); }
+.s-life__second img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.s-life__second figcaption { position: absolute; right: var(--s-margin); bottom: 16px; margin: 0; color: rgba(255, 255, 255, 0.8); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
 @media (max-width: 999px) {
   .s-life__main { height: 62vw; }
   .s-life__grid { grid-template-columns: 1fr; margin-top: 0; }
   .s-life__text { margin: 0; padding: 40px 0 0; }
-  .s-life__second { margin: 8px 0 0; }
+  .s-life__second { margin: 8px calc(-1 * var(--s-margin)) 0; }
 }
 .s-pois li a { border-bottom: 0; transition: color 200ms; }
 .s-pois li a:hover b { color: var(--s-accent); }
@@ -787,3 +789,6 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 .social--inline a, .social--inline span { width: 28px !important; height: 28px !important; }
 .person--dark .social a, .person--dark .social span { border-color: rgba(255, 255, 255, 0.25); }
 .footer__people .social, .sitemenu__people .social { margin: 2px 0 16px; }
+/* harmonogram on a light grey band */
+.s-plan { background: var(--s-bg-2); border-top: 0; }
+.s-plan .plan__dot::before { background: var(--s-bg-3); }
