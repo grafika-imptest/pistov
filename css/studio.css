@@ -792,3 +792,4 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 /* harmonogram on a light grey band */
 .s-plan { background: var(--s-bg-2); border-top: 0; }
 .s-plan .plan__dot::before { background: var(--s-bg-3); }
+.s-life__cta { margin-top: 32px; }
