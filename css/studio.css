@@ -494,6 +494,9 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 .s-plots__shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(13, 14, 13, 0.92) 0%, rgba(13, 14, 13, 0.7) 26%, rgba(13, 14, 13, 0.15) 52%, rgba(13, 14, 13, 0) 100%), linear-gradient(0deg, rgba(13, 14, 13, 0.5) 0%, rgba(13, 14, 13, 0) 20%); }
 .s-plots__ui { position: relative; z-index: 1; width: 100%; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-top: var(--s-pad); padding-bottom: var(--s-pad); pointer-events: none; }
 .s-plots__ui > * { pointer-events: auto; }
+/* the intro text lies over the map: let the pointer through to the plots, keep only the controls interactive */
+.s-plots__ui > .s-plots__intro { pointer-events: none; }
+.s-plots__intro .s-plots__filter, .s-plots__intro .s-actions, .s-plots__intro a, .s-plots__intro button { pointer-events: auto; }
 .s-plots__intro { max-width: 460px; }
 .s-plots .s-h2 { margin-bottom: 28px; }
 .s-plots__count { display: flex; align-items: center; gap: 16px; margin: 0 0 28px; }
