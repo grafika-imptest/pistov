@@ -290,7 +290,7 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 @media (max-width: 999px) { .s-loc__head, .s-loc__facts, .s-loc__map { grid-column: 1 / -1; grid-row: auto; } .s-loc__map { min-height: 360px; } }
 
 /* ---------------------------------------------------------------- home: why */
-.s-why { border-top: 1px solid var(--s-line); }
+.s-why { background: var(--s-bg-2); }
 .s-why__list { list-style: none; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-col-gap); }
 .s-why__list li { padding-top: 24px; border-top: 1px solid var(--s-ink); }
 .s-why__no { display: block; margin-bottom: 40px; font-family: var(--s-mono); font-size: 0.75rem; color: var(--s-accent); }
@@ -324,7 +324,7 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 .s-fin__text { color: var(--s-ink-2); max-width: 40ch; }
 .s-faq__title { margin-bottom: var(--s6); }
 .s-faq .accordion { margin-bottom: var(--s6); }
-.s-news { border-top: 1px solid var(--s-line); }
+.s-news { background: var(--s-bg-2); }
 .s-cta { padding: var(--s-pad) 0 clamp(64px, 8vw, 120px); }
 .s-cta__title { margin: 0 0 clamp(40px, 5vw, 72px); font-family: var(--s-display); font-weight: 500; font-size: clamp(3rem, 1rem + 8vw, 10rem); line-height: 0.9; letter-spacing: -0.06em; }
 .s-cta__row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 32px; padding-top: 32px; border-top: 1px solid var(--s-line-dark); }
