@@ -8,7 +8,7 @@ export function typesForPlot(project, plot) {
   return project.houseTypes.map((type) => {
     if (!plot) return { type, allowed: true, reason: null };
     const table = overrides[plot.no];
-    if (table) return { type, allowed: table.includes(type.id), reason: table.includes(type.id) ? null : "Podle tabulky přiřazení není tento typ na parcele povolen." };
+    if (table) return { type, allowed: table.includes(type.id), reason: table.includes(type.id) ? null : `Podle typologie zde jen dům ${table.join(", ")}` };
     const failed = rules.find((r) => r.types.includes(type.id) && !r.test(plot));
     return { type, allowed: !failed, reason: failed ? failed.reason : null };
   });

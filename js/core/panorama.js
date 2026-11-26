@@ -52,6 +52,8 @@ export class PanoramaViewer {
     const token = (this._token = (this._token || 0) + 1);
     const prev = this.station;
     this.station = st;
+    // a visualised panorama has the plot lines painted in – the projected outlines only fill on hover / selection
+    this.root.classList.toggle("pano--painted", String(st.id).endsWith(":future"));
     this._prepareOverlay();
     if (view) Object.assign(this, { yaw: view.yaw ?? this.yaw, pitch: view.pitch ?? this.pitch, fov: view.fov ?? this.fov });
     this.root.classList.add("is-loading");

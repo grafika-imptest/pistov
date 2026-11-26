@@ -6,7 +6,12 @@ import { houseTypes, siteRules } from "./houseTypes.js";
 import { houseVariants } from "./houseVariants.js";
 import { plotHouseCompatibility } from "./plotHouseCompatibility.js";
 import { demoStatusOverrides } from "./statusOverrides.demo.js";
-import { panoramas, PLAN_GEOREF } from "./panoramas.generated.js";
+import { panoramas as dronePanoramas, PLAN_GEOREF } from "./panoramas.generated.js";
+
+// 360° visualisation of the prepared plots (client 11/2026) – rendered from station stred-60, same heading,
+// so the plot projection of the drone panorama applies unchanged. Shown first; the drone shot stays as "Dnes".
+const PANO_VIZ = { "stred-60": { 1024: "assets/pano/stred-60-viz-1024.webp", 4096: "assets/pano/stred-60-viz-4096.webp", 8192: "assets/pano/stred-60-viz-8192.webp" } };
+const panoramas = dronePanoramas.map((s) => (PANO_VIZ[s.id] ? { ...s, future: PANO_VIZ[s.id] } : s));
 
 const IMG = "assets/img/";
 

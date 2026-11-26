@@ -99,7 +99,7 @@ export class Explorer {
     const st = this.stationById(id);
     const same = this.pano.station?.id?.split(":")[0] === st.id;
     this._renderPanoUi(st);
-    const future = this.panoTime === "future" && st.future;
+    const future = this.panoTime !== "today" && st.future;
     const scene = future ? { ...st, sources: st.future, id: st.id + ":future" } : st;
     if (!same || this.pano.station?.id !== scene.id) await this.pano.setStation(scene, lookAtPlot || same ? null : st.view);
     if (lookAtPlot) this.pano.lookAtPlot(lookAtPlot, { animate: same });
@@ -110,13 +110,13 @@ export class Explorer {
     const P = this.project.panoramas;
     ui.innerHTML = `
       <div class="pano-ui__time" role="group" aria-label="Stav lokality">
-        <button type="button" data-pano-time="today" aria-pressed="${this.panoTime !== "future" || !st.future}">Dnes</button>
-        <button type="button" data-pano-time="future" aria-pressed="${this.panoTime === "future" && !!st.future}" ${st.future ? "" : "disabled title=\"Vizualizace zástavby do panoramat připravujeme\""}>Po dostavbě ${st.future ? "" : "<small>připravujeme</small>"}</button>
+        <button type="button" data-pano-time="future" aria-pressed="${this.panoTime !== "today" && !!st.future}" ${st.future ? "" : "disabled title=\"Vizualizaci máme ze stanoviště 60 m nad středem\""}>Vizualizace</button>
+        <button type="button" data-pano-time="today" aria-pressed="${this.panoTime === "today" || !st.future}">Dnes</button>
       </div>
       <div class="pano-ui__stations" role="radiogroup" aria-label="Stanoviště panoramatu">
         ${P.map((s) => `<button type="button" role="radio" aria-checked="${s.id === st.id}" data-station-id="${s.id}"><span>${esc(s.label)}</span><b>${esc(s.short)}</b></button>`).join("")}
       </div>
-      <p class="pano-ui__meta">Dronové panorama · ${new Date(st.captured.replace(" ", "T")).toLocaleDateString("cs-CZ")} · stav před výstavbou · hranice parcel promítnuté orientačně</p>`;
+      <p class="pano-ui__meta">${this.panoTime !== "today" && st.future ? "Vizualizace lokality 11/2026 · připravené parcely" : `Dronové panorama · ${new Date(st.captured.replace(" ", "T")).toLocaleDateString("cs-CZ")} · stav před výstavbou`} · hranice parcel promítnuté orientačně</p>`;
     ui.onclick = (e) => {
       const t = e.target.closest("[data-pano-time]");
       if (t && !t.disabled) { this.panoTime = t.dataset.panoTime; this.showStation(st.id); return; }

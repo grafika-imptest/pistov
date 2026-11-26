@@ -1,17 +1,15 @@
 // Which house types may be placed on which plot.
 //
-// !!! DEMO RULES – NOT CONFIRMED. The developer/architect will supply the permitted types
-// per plot. Until then these transparent placeholder rules demonstrate the behaviour of the configurator.
-// Replace `rules` / `overrides` with the confirmed table; the engine (js/core/compat.js) stays the same.
+// Source: architect's typology plan (podklady/revize3, „typologie domů – jaký může na konkrétním pozemku stát typ
+// domu“, 11/2026): plots in the middle of the blocks take house C only, all other plots any of A–D.
+// Plots 52 and 53 are outside that drawing – treated as A–D (to be confirmed).
+// The engine (js/core/compat.js) reads `overrides` (plot number → permitted type ids) before `rules`.
+
+const C_ONLY = [18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50];
 
 export const plotHouseCompatibility = {
-  confirmed: false,
-  note: "Pravidla přiřazení domů k parcelám jsou ukázková – potvrdí je developer a architekt.",
-  // A rule removes the listed types from plots where `test(plot)` is false.
-  rules: [
-    { id: "area-A", types: ["A"], test: (plot) => plot.area >= 560, reason: "Ukázkové pravidlo: nejdelší dům A (17 m) jen na parcely od 560 m²." },
-    { id: "area-D", types: ["D"], test: (plot) => plot.area >= 540, reason: "Ukázkové pravidlo: dům D jen na parcely od 540 m²." },
-  ],
-  // Explicit per-plot table (plot number → permitted type ids). Takes precedence over `rules`.
-  overrides: {},
+  confirmed: true,
+  note: "Typy domů podle typologie architekta: na parcelách uprostřed bloků jen dům C, na ostatních A–D.",
+  rules: [],
+  overrides: Object.fromEntries(C_ONLY.map((no) => [no, ["C"]])),
 };

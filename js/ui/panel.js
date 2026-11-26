@@ -158,7 +158,7 @@ export class Panel {
               <span class="typecard__why" id="why-${type.id}">${allowed ? "Vejde se" : esc(reason)}</span>
             </button>`).join("")}
         </div>
-        ${!P.compatibility.confirmed ? `<p class="hint">${esc(P.compatibility.note)}</p>` : ""}
+        <p class="hint">${esc(P.compatibility.note)}</p>
       </section>
       <div class="pn__actions">
         <button type="button" class="btn btn--red btn--block" data-action="enquire-plot">Mám zájem o parcelu č. ${plot.no} <span aria-hidden="true">→</span></button>
@@ -272,7 +272,7 @@ export class Panel {
           <div class="seg" role="radiogroup" aria-labelledby="cfg-type">${types.map(({ type: t, allowed, reason }) => `
             <button type="button" role="radio" aria-checked="${type?.id === t.id}" class="seg__opt ${type?.id === t.id ? "is-on" : ""}" ${allowed ? `data-type="${t.id}"` : `aria-disabled="true" title="${esc(reason)}"`}>
               <span class="seg__big">${t.id}</span><span class="seg__small">${t.builtUpArea} m²</span></button>`).join("")}</div>
-          ${types.some((t) => !t.allowed) ? `<p class="hint">Nedostupné: ${types.filter((t) => !t.allowed).map((t) => `${t.type.id} – ${esc(t.reason)}`).join(" ")}</p>` : ""}</div></li>
+          ${types.some((t) => !t.allowed) ? `<p class="hint">${[...new Set(types.filter((t) => !t.allowed).map((t) => t.reason))].map((r) => `${esc(r)}.`).join(" ")}</p>` : ""}</div></li>
         ${type ? `
         <li class="cfg__step"><span class="cfg__no">3</span><div class="cfg__body"><h3 id="cfg-layout">Dispozice</h3>
           <div class="radios" role="radiogroup" aria-labelledby="cfg-layout">${type.layouts.map((l) => `

@@ -74,15 +74,15 @@ test("assets: every referenced image exists", () => {
   for (const v of project.views.filter((x) => !x.pending && x.sources)) for (const [, src] of v.sources) assert.ok(exists(src), src);
 });
 
-test("compatibility: rules exclude types and explain why", () => {
-  const p41 = project.plots.find((p) => p.no === 41); // 499 m²
+test("compatibility: architect's typology – house C only in the middle of the blocks", () => {
+  const p41 = project.plots.find((p) => p.no === 41);
   const t = typesForPlot(project, p41);
   assert.equal(t.length, 4);
-  assert.equal(t.find((x) => x.type.id === "A").allowed, false);
+  assert.deepEqual(t.filter((x) => x.allowed).map((x) => x.type.id), ["C"]);
   assert.ok(t.find((x) => x.type.id === "A").reason.length > 10);
-  assert.equal(t.find((x) => x.type.id === "D").allowed, false);
-  assert.equal(isAllowed(project, p41, "C"), true);
-  assert.ok(plotsForType(project, "B").length === project.plots.length);
+  assert.equal(isAllowed(project, project.plots.find((p) => p.no === 1), "A"), true);
+  assert.equal(plotsForType(project, "C").length, project.plots.length);
+  assert.equal(plotsForType(project, "A").length, project.plots.length - 20);
 });
 
 test("compatibility: explicit overrides take precedence over rules", () => {
@@ -132,7 +132,7 @@ test("panoramas: six calibrated stations with existing images", async () => {
     assert.ok(s.heading >= 0 && s.heading < 360, s.id);
     assert.ok(s.altitude > 20 && s.altitude < 120, s.id);
     for (const src of Object.values(s.sources)) assert.ok(exists(src), src);
-    assert.equal(s.future, null, "no visualisation in panoramas yet");
+    if (s.future) for (const src of Object.values(s.future)) assert.ok(exists(src), src); // visualisation 11/2026 (stred-60)
   }
   // the centre station really is above the development: inside the bounding box of the traced plots
   const pts = project.plots.filter((p) => p.geometry).flatMap((p) => p.geometry.plan);

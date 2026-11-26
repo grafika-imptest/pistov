@@ -78,8 +78,11 @@ export class Stage {
     const tl = sel.variant?.timelapse;
     badge.innerHTML = `<span class="tl__badge-no">${sel.plot.no}</span><span>${m2(sel.plot.area)}${sel.type && vis === "house" ? ` · ${esc(sel.type.name)}<span class="tl__badge-var"> · ${esc(sel.variant.name)}</span>` : ""}</span>`;
     if (vis === "plot") cap.textContent = `Parcela č. ${sel.plot.no} podle situačního plánu · orientační rozměry stran odvozené z měřítka M 1 : 2000`;
-    else if (tl) cap.textContent = "Animace výstavby";
-    else cap.textContent = `Schéma hmoty podle rozměrů z katalogu, umístění podle situačního plánu${sel.layout?.renderNote ? ` · ${sel.layout.renderNote}` : ""}`;
+    else if (tl) cap.textContent = "Animace výstavby · ilustrační vizualizace";
+    else {
+      const anim = this.app.project.houseVariants.find((v) => v.type === sel.type.id && v.timelapse);
+      cap.textContent = `Vizualizace materiálové varianty${anim ? ` · animaci výstavby najdete u varianty „${anim.name}“` : ""}`;
+    }
     this.root.querySelector("[data-tl-note]").classList.toggle("is-on", vis === "plot" && !!sel.type);
     if (vis === "plot" && sel.type) draw(this.root.querySelector("[data-tl-note]"));
   }

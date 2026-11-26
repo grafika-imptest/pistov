@@ -1,5 +1,5 @@
-// Section "Lokalita": a calm 360° teaser of today's site (60 m above the centre), turned towards the ponds
-// and fields. Loaded only when it scrolls into view; slow auto-rotation only while visible.
+// Section "Lokalita": a calm 360° teaser – the visualisation of the prepared plots from 60 m above the centre,
+// turned towards the ponds and fields. Loaded only when it scrolls into view; slow auto-rotation only while visible.
 import { PanoramaViewer } from "../core/panorama.js";
 import { reducedMotion } from "../core/motion.js";
 
@@ -25,7 +25,8 @@ export class PanoTeaser {
     this.viewer = new PanoramaViewer(host, {
       stations: this.app.project.panoramas, geo: this.app.project.planGeoref, plots: this.app.project.plots, interactive: false, wheelNeedsModifier: true,
     });
-    this.viewer.setStation(this.station, { yaw: 35, pitch: -9, fov: 64 }, { animate: false });
+    const st = this.station.future ? { ...this.station, sources: this.station.future, id: this.station.id + ":future" } : this.station;
+    this.viewer.setStation(st, { yaw: 35, pitch: -9, fov: 64 }, { animate: false });
     this.viewer.setState({ statusOf: this.app.statusOf });
     if (reducedMotion()) return;
     // resume auto-rotation a while after the visitor stops dragging

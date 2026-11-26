@@ -7,10 +7,9 @@
 //  - any new request aborts the previous one (no overlapping playback, no stale frames)
 //
 // Players: VideoPlayer / FramesPlayer play the supplied animation (variant.timelapse);
-// when a variant has no animation yet, SchematicPlayer builds the house from the catalogue
-// dimensions on the exact plot drawing and then reveals the architect's render.
+// a variant without an animation shows the architect's render straight away (no placeholder build).
 import { SiteDrawing } from "./schematic.js";
-import { reducedMotion, wait } from "./motion.js";
+import { reducedMotion } from "./motion.js";
 
 class VideoPlayer {
   constructor(host) { this.host = host; }
@@ -115,15 +114,11 @@ export class TimelapseStage {
         this.onPhase?.("building");
         if (reducedMotion()) this.player.showFinal(); else await this.player.play(signal);
       } else {
-        root.dataset.source = "schematic";
-        const ready = render ? this._preload(render) : Promise.resolve();
+        root.dataset.source = "render";
+        this.drawing.clearHouse();
+        if (render) await this._preload(render);
         clearTimeout(loaderTimer); root.classList.remove("is-loading");
-        this.onPhase?.("building");
-        if (reducedMotion()) this.drawing.showBuilt(ctx.type, ctx.layout, ctx.variant);
-        else await this.drawing.build(ctx.type, ctx.layout, ctx.variant, signal);
-        await ready;
         if (signal.aborted) return;
-        if (!reducedMotion()) await wait(220, signal);
         if (render) this._final(render, "render", ctx.variant);
       }
       if (run !== this.run) return;
@@ -134,7 +129,6 @@ export class TimelapseStage {
       if (e.name === "AbortError" || run !== this.run) return;
       // asset failed → honest static fallback: show the render (or keep the drawing)
       console.warn("[timelapse] playback failed, showing static visualisation", e);
-      this.drawing.showBuilt(ctx.type, ctx.layout, ctx.variant);
       if (render) this._final(render, "render", ctx.variant);
       root.dataset.phase = "built";
       this.onPhase?.("built");

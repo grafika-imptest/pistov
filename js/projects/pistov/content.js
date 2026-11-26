@@ -126,10 +126,10 @@ export const gallery = [
     ["A-mat-lightbrick", "Dům A – bílá cihla"], ["A-mat-redbrick", "Dům A – režná cihla"], ["A-mat-sandbrick", "Dům A – světlá cihla"], ["A-mat-white-tile", "Dům A – omítka, pálená taška"],
     ["B-garden-brick", "Dům B – režná cihla"], ["B-mat-white-tile", "Dům B – omítka, pálená taška"], ["B-mat-white-larch", "Dům B – omítka, dřevo"],
     ["C-garden-white-tile", "Dům C – omítka, pálená taška"], ["C-mat-redbrick", "Dům C – režná cihla"], ["C-mat-white-dark", "Dům C – omítka, tmavá krytina"],
-    ["D-garden-white", "Dům D – bílá omítka"], ["D-mat-lightbrick", "Dům D – světlá cihla"], ["D-mat-redbrick", "Dům D – režná cihla"],
+    ["D-garden-white", "Dům D – bílá omítka, dřevo"], ["plot-empty", "Parcela před stavbou – vizualizace"], ["A-rough", "Dům A – hrubá stavba"], ["B-rough", "Dům B – hrubá stavba"], ["C-rough", "Dům C – hrubá stavba"], ["D-rough", "Dům D – hrubá stavba"], ["D-mat-lightbrick", "Dům D – světlá cihla"], ["D-mat-redbrick", "Dům D – režná cihla"],
   ] },
   { cat: "Lokalita", items: [
-    ["aerial", "Vizualizace budoucí zástavby, 11/2026"], ["aerial-plots", "Rozdělení lokality na 62 parcel – vizualizace s čísly parcel"], ["aerial-wide", "Lokalita v širším okolí – vizualizace, 11/2026"], ["drone-ponds", "Rybníky a pole na východ od lokality – dron, 13. 10. 2026"],
+    ["aerial", "Vizualizace budoucí zástavby, 11/2026"], ["aerial-plots", "Rozdělení lokality na 62 parcel – vizualizace s čísly parcel"], ["pano-viz", "Panorama 360° – vizualizace připravených parcel, 11/2026"], ["aerial-wide", "Lokalita v širším okolí – vizualizace, 11/2026"], ["drone-ponds", "Rybníky a pole na východ od lokality – dron, 13. 10. 2026"],
     ["drone-site-south", "Plocha budoucích parcel od jihu – dron, 13. 10. 2026"], ["drone-site-centre", "Střed lokality, stav před výstavbou – dron, 13. 10. 2026"],
     ["drone-village", "Obec a rybník na sever od lokality – dron, 13. 10. 2026"], ["drone-east", "Pohled od východu přes rybníky – dron, 13. 10. 2026"],
   ] },

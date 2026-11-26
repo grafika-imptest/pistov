@@ -402,7 +402,7 @@ body:has(.explorer:is([data-view="plan"], .is-static-view)) .topbar:not(.is-soli
 .tl__final.is-on { opacity: 1; }
 /* after the build the drawing becomes a "situace" inset in the corner */
 .tl__drawing { transition: inset var(--dur-image) var(--ease-out), box-shadow var(--dur-image), background var(--dur-image); z-index: 1; }
-.tl[data-phase="built"][data-source="schematic"] .tl__drawing, .tl[data-phase="built"][data-source="frames"] .tl__drawing, .tl[data-phase="built"][data-source="video"] .tl__drawing { inset: auto auto 14px 14px; width: min(30%, 260px); height: auto; aspect-ratio: 3 / 2; background: var(--paper); box-shadow: var(--shadow-2); border-radius: var(--r-xs); z-index: 3; }
+.tl[data-phase="built"][data-source="schematic"] .tl__drawing, .tl[data-phase="built"][data-source="render"] .tl__drawing, .tl[data-phase="built"][data-source="frames"] .tl__drawing, .tl[data-phase="built"][data-source="video"] .tl__drawing { inset: auto auto 14px 14px; width: min(30%, 260px); height: auto; aspect-ratio: 3 / 2; background: var(--paper); box-shadow: var(--shadow-2); border-radius: var(--r-xs); z-index: 3; }
 .tl[data-source="video"]:not([data-phase="built"]) .tl__drawing, .tl[data-source="frames"]:not([data-phase="built"]) .tl__drawing, .tl[data-source="poster"] .tl__drawing { opacity: 0; }
 .tl__final { z-index: 2; }
 .tl__media { z-index: 2; }
@@ -689,6 +689,8 @@ body:has(.explorer:is([data-view="plan"], .is-static-view)) .topbar:not(.is-soli
 .pano__plot.is-hover, .pano__plot:focus-visible { fill: rgba(255, 255, 255, 0.32); stroke: #fff; stroke-width: 2.4; }
 .pano__plot.is-selected { fill: rgba(196, 55, 43, 0.3); stroke: var(--red); stroke-width: 3; }
 .pano__plot.is-dim { opacity: 0.25; }
+.pano--painted .pano__plot:not(.is-hover):not(.is-selected):not(:focus-visible):not([data-status="reserved"]):not([data-status="sold"]) { stroke: transparent; fill: transparent; }
+.pano--painted .pano__plot[data-status="reserved"]:not(.is-selected), .pano--painted .pano__plot[data-status="sold"]:not(.is-selected) { stroke: transparent; }
 .pano__no { fill: #fff; font-family: var(--font); font-weight: 600; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: rgba(20, 20, 18, 0.75); stroke-width: 3px; pointer-events: none; }
 .pano__no.is-selected { stroke: var(--red); }
 .pano__station { cursor: pointer; outline: none; }
