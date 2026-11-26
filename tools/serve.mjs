@@ -15,6 +15,14 @@ http.createServer((req, res) => {
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
   fs.readFile(file, (err, data) => {
     if (err) { res.writeHead(404, { "content-type": "text/plain" }).end("404"); return; }
-    res.writeHead(200, { "content-type": types[path.extname(file)] || "application/octet-stream", "cache-control": "no-cache" }).end(data);
+    const head = { "content-type": types[path.extname(file)] || "application/octet-stream", "cache-control": "no-cache", "accept-ranges": "bytes" };
+    // byte ranges, so videos can seek (like on GitHub Pages)
+    const m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || "");
+    if (m) {
+      const start = m[1] ? +m[1] : data.length - +m[2], end = m[1] && m[2] ? Math.min(+m[2], data.length - 1) : data.length - 1;
+      res.writeHead(206, { ...head, "content-range": `bytes ${start}-${end}/${data.length}` }).end(data.subarray(start, end + 1));
+      return;
+    }
+    res.writeHead(200, head).end(data);
   });
 }).listen(port, () => console.log(`Pístov dev server: http://localhost:${port}`));

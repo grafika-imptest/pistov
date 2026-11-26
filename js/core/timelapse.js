@@ -5,6 +5,8 @@
 //  - state "house" → ALWAYS (re)starts the construction animation of the CURRENT house/variant from frame 0,
 //                    and holds the final frame until the selection changes or the state goes back to "plot"
 //  - any new request aborts the previous one (no overlapping playback, no stale frames)
+//  - switching the house on the same plot while a house stands: the old house sinks into the ground (quick wipe)
+//    and the new one is built from the bare-plot moment of its animation (timelapse.plotAt) – no fly-in again
 //
 // Players: VideoPlayer / FramesPlayer play the supplied animation (variant.timelapse);
 // a variant without an animation shows the architect's render straight away (no placeholder build).
@@ -13,13 +15,14 @@ import { reducedMotion } from "./motion.js";
 
 class VideoPlayer {
   constructor(host) { this.host = host; }
-  async prepare(tl, signal) {
+  async prepare(tl, signal, { keep, at } = {}) {
     const v = document.createElement("video");
     v.className = "tl__video"; v.muted = true; v.playsInline = true; v.preload = "auto"; v.setAttribute("aria-hidden", "true");
     if (tl.poster) v.poster = tl.poster;
     if (tl.srcWebm) { const s = document.createElement("source"); s.src = tl.srcWebm; s.type = "video/webm"; v.append(s); }
     const s = document.createElement("source"); s.src = tl.src; s.type = "video/mp4"; v.append(s);
-    this.host.replaceChildren(v); this.v = v;
+    if (keep) keep.before(v); else this.host.replaceChildren(v); // the kept (old) video stays on top until it sinks
+    this.v = v;
     await new Promise((res, rej) => {
       if (v.readyState >= 3) return res();
       v.addEventListener("canplay", res, { once: true });
@@ -27,9 +30,20 @@ class VideoPlayer {
       signal.addEventListener("abort", () => rej(new DOMException("aborted", "AbortError")), { once: true });
       v.load();
     });
+    if (at) await new Promise((res) => { v.addEventListener("seeked", res, { once: true }); v.currentTime = at; });
   }
-  async play(signal) {
-    const v = this.v; v.currentTime = 0;
+  /** the current (finished) house goes down into the ground: wipe from the top, revealing the video underneath */
+  sink(signal) {
+    const v = this.v; if (!v) return Promise.resolve();
+    v.pause(); v.classList.add("is-sinking");
+    return new Promise((res) => {
+      const done = () => { v.remove(); res(); };
+      v.addEventListener("animationend", done, { once: true });
+      signal.addEventListener("abort", done, { once: true });
+    });
+  }
+  async play(signal, from) {
+    const v = this.v; if (from == null) v.currentTime = 0;
     await v.play();
     await new Promise((res, rej) => {
       v.addEventListener("ended", res, { once: true }); // video stays on its last frame
@@ -84,9 +98,14 @@ export class TimelapseStage {
     const { signal } = ctrl;
     const root = this.els.root;
     const plotChanged = ctx.plot !== this.ctx?.plot;
+    const nextTl = ctx.variant?.timelapse;
+    // house → another house on the same plot: start from the bare plot, let the standing house sink first
+    const fromPlot = state === "house" && this.state === "house" && !plotChanged && nextTl?.kind === "video" && nextTl.plotAt != null;
+    const prev = fromPlot && this.player instanceof VideoPlayer && this.player.v ? this.player : null;
     this.ctx = ctx; this.state = state;
     if (plotChanged) this.drawing.setPlot(ctx.plot);
-    this.player?.dispose(); this.player = null;
+    if (!prev) this.player?.dispose();
+    this.player = null;
     this._final(null);
     root.dataset.phase = state === "plot" ? "plot" : "building";
 
@@ -109,10 +128,12 @@ export class TimelapseStage {
         this.drawing.clearHouse();
         const P = tl.kind === "video" ? VideoPlayer : FramesPlayer;
         this.player = new P(this.els.media);
-        await this.player.prepare(tl, signal);
+        const from = fromPlot && tl.kind === "video" ? tl.plotAt : null;
+        await this.player.prepare(tl, signal, from != null ? { keep: prev?.v, at: from } : {});
         clearTimeout(loaderTimer); root.classList.remove("is-loading");
         this.onPhase?.("building");
-        if (reducedMotion()) this.player.showFinal(); else await this.player.play(signal);
+        if (prev) await prev.sink(signal);
+        if (reducedMotion()) this.player.showFinal(); else await this.player.play(signal, from);
       } else {
         root.dataset.source = "render";
         this.drawing.clearHouse();

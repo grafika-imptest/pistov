@@ -406,6 +406,9 @@ body:has(.explorer:is([data-view="plan"], .is-static-view)) .topbar:not(.is-soli
 .tl[data-source="video"]:not([data-phase="built"]) .tl__drawing, .tl[data-source="frames"]:not([data-phase="built"]) .tl__drawing, .tl[data-source="poster"] .tl__drawing { opacity: 0; }
 .tl__final { z-index: 2; }
 .tl__media { z-index: 2; }
+.tl__media video { position: absolute; inset: 0; }
+.tl__media video.is-sinking { animation: tl-sink 650ms cubic-bezier(.55, 0, .75, .4) forwards; }
+@keyframes tl-sink { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(100% 0 0 0); } }
 .tl__loader { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity var(--dur-ui); }
 .tl.is-loading .tl__loader { opacity: 1; }
 .tl__loader span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line-strong); border-top-color: var(--red); animation: spin 0.9s linear infinite; }
