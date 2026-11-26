@@ -22,7 +22,7 @@
   /* space & motion */
   --s-margin: clamp(20px, 4vw, 64px);
   --s-col-gap: clamp(16px, 2vw, 32px);
-  --s-pad: clamp(88px, 11vw, 184px);
+  --s-pad: clamp(64px, 7vw, 112px);
   --s-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --s-dur: 900ms;
 
