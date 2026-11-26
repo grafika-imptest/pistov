@@ -81,8 +81,8 @@ test("compatibility: architect's typology – house C only in the middle of the 
   assert.deepEqual(t.filter((x) => x.allowed).map((x) => x.type.id), ["C"]);
   assert.ok(t.find((x) => x.type.id === "A").reason.length > 10);
   assert.equal(isAllowed(project, project.plots.find((p) => p.no === 1), "A"), true);
-  assert.equal(plotsForType(project, "C").length, project.plots.length);
-  assert.equal(plotsForType(project, "A").length, project.plots.length - 20);
+  assert.equal(plotsForType(project, "C").length, project.plots.length - 2); // 52, 53 not in the typology drawing
+  assert.equal(plotsForType(project, "A").length, project.plots.length - 22);
 });
 
 test("compatibility: explicit overrides take precedence over rules", () => {
