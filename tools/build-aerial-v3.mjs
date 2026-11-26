@@ -52,9 +52,11 @@ function square(P, min = 110) {
   return P.map((q) => q.map(r1));
 }
 const centre = (P) => [P.reduce((s, q) => s + q[0], 0) / P.length, P.reduce((s, q) => s + q[1], 0) / P.length].map(r1);
+// Final outlines: snapped onto the white lines of the final situation (snap-aerial-lines.mjs → aerial-snapped.json).
+const SNAPPED = fs.existsSync(DATA + "aerial-snapped.json") ? JSON.parse(fs.readFileSync(DATA + "aerial-snapped.json", "utf8")) : {};
 const plots = P.plotsSource.map((p) => {
-  const aerial = MANUAL[p.no] || square(p.geometry.plan.map((q) => apply(H, q)));
-  return { ...p, geometry: { ...p.geometry, aerial }, label: { ...p.label, aerial: MANUAL[p.no] ? centre(aerial) : apply(H, p.label.plan) } };
+  const aerial = SNAPPED[p.no] || MANUAL[p.no] || square(p.geometry.plan.map((q) => apply(H, q)));
+  return { ...p, geometry: { ...p.geometry, aerial }, label: { ...p.label, aerial: SNAPPED[p.no] || MANUAL[p.no] ? centre(aerial) : apply(H, p.label.plan) } };
 });
 let src = fs.readFileSync(plotsFile, "utf8");
 src = src.replace(/aerial = px of [^\n]*\n/, `aerial = px of the bird's-eye visualisation 11/2026 (${SIZE.join("×")}, tools/build-aerial-v3.mjs).\n`)
