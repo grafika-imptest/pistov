@@ -1,5 +1,7 @@
 # Pístov — interaktivní prezentace pozemků a rodinných domů
 
+> **Logo manuál a vizuální styl:** [manual/](https://grafika-imptest.github.io/pistov/manual/)
+>
 > **Pro kodéra:** aktuální přehled stránek, struktury, dat a funkcí je v [docs/PRO-KODERA.md](docs/PRO-KODERA.md). Platí verze Studio – náhled https://grafika-imptest.github.io/pistov/studio/
 
 Funkční prototyp: letecká vizualizace lokality s klikatelnými parcelami,
