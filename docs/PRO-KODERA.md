@@ -118,7 +118,7 @@ Veškerý obsah je oddělený od šablon v `js/projects/pistov/`:
 3. **Můj návrh** – parcela ↔ parcela + dům. Animace výstavby (video) se přehraje při zobrazení domu; při změně domu na stejné parcele starý dům „zajede do země“ a nový roste od prázdné parcely (`timelapse.plotAt` = 3,8 s).
 4. **Panorama 360°** – WebGL; stanoviště „Střed 60 m“ má vizualizaci zastavěnosti (výchozí), ostatní dronové „Dnes“. Hranice parcel se do panoramatu promítají.
 5. **Hero video** – kompaktní claim (`.s-hero--compact`, `?hero=puvodni` ukáže původní velký), smyčka, bez zvuku, `autoplay muted playsinline` (bez `autoplay` atributu Chrome video nespustí), pauza mimo obrazovku, při `prefers-reduced-motion` / úspoře dat jen poster.
-6. **Hudba v hero** (volitelná) – tlačítko „Pustit hudbu“ se zobrazí, jen když je v `project.heroMusic` stopa (`{ src }`). Nikdy nehraje sama, náběh hlasitosti na 35 %, pauza ve skrytém panelu. Stopa zatím chybí (licence pro web).
+6. **Hudba v hero** (volitelná) – tlačítko „Pustit hudbu“ se zobrazí, jen když je v `project.heroMusic` stopa (`{ src }`). Nikdy nehraje sama, náběh hlasitosti na 35 %, pauza ve skrytém panelu. Stopa `assets/audio/hero-music.mp3` (2:13, 128 kb/s) vygenerovaná v Magnificu (Google Lyria 3 Pro).
 7. **Podstránky Studio** – Domy, Lokalita, Financování, Developer, Prodejce mají tmavé hero s fotkou a pruh klíčových údajů jako úvod (`.pagehero--photo`, fotky v `PHOTO` v `tools/build-studio.mjs`, údaje plní `js/site/pagehero.js` z dat). Lokalita má navíc text „Život v Pístově“ (`localityStory` v `content.js`, **návrh AI ke schválení**).
 8. **Oblíbené a porovnání** – localStorage, ikony v hlavičce.
 9. **Přístupnost** – fokus, ovládání klávesnicí, `prefers-reduced-motion`, alt texty.
@@ -149,6 +149,5 @@ Veškerý obsah je oddělený od šablon v `js/projects/pistov/`:
 - Adresy profilů Facebook / Instagram (firemní i makléřů).
 - Napojení poptávkového formuláře a stavů parcel na CMS.
 - Řez terénem / výškové osazení od projektanta (zatím svažitost z DMR 5G + ilustrační řez z katalogu).
-- Hudební stopa do hero s licencí pro web.
 - Schválení textu Lokalita (návrh AI).
 - Text zásad ochrany osobních údajů (správce Horák & Vetchý reality – potvrdit).
