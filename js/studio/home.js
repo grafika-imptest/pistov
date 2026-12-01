@@ -35,6 +35,23 @@ const count = (st) => plots.filter((p) => p.status === st).length;
   ].map(([n, l, s]) => `<div><dt>${l}</dt><dd><b ${typeof n === "number" ? `data-s-count="${n}"` : ""}>${n}</b><small>${s}</small></dd></div>`).join("");
 }
 
+// hero composition: compact by default; ?hero=puvodni shows the previous big claim for comparison
+if (new URLSearchParams(location.search).get("hero") === "puvodni") $("[data-s-hero]")?.classList.remove("s-hero--compact");
+
+// ---------- hero music: off until the visitor switches it on; fades in/out, pauses with a hidden tab ----------
+{
+  const btn = $("[data-s-music]"), M = P.heroMusic;
+  if (btn && M?.src) {
+    const a = new Audio(M.src); a.loop = true; a.preload = "none"; a.volume = 0;
+    const label = btn.querySelector("[data-s-music-label]"); let on = false, fade;
+    const ramp = (to, done) => { clearInterval(fade); fade = setInterval(() => { const v = a.volume + (to > a.volume ? 0.02 : -0.03); if ((to > a.volume) ? v >= to : v <= to) { a.volume = to; clearInterval(fade); done?.(); } else a.volume = Math.max(0, Math.min(1, v)); }, 50); };
+    const set = (v) => { on = v; btn.setAttribute("aria-pressed", v); btn.classList.toggle("is-on", v); label.textContent = v ? "Vypnout hudbu" : "Pustit hudbu"; if (v) { a.play().then(() => ramp(0.35)).catch(() => set(false)); } else ramp(0, () => a.pause()); };
+    btn.hidden = false;
+    btn.addEventListener("click", () => set(!on));
+    document.addEventListener("visibilitychange", () => { if (!on) return; if (document.hidden) a.pause(); else a.play().catch(() => {}); });
+  }
+}
+
 // ---------- intro specs ----------
 if ($("[data-s-specs]")) $("[data-s-specs]").innerHTML = [
   ["Parcel v plánu", plots.length], ["Volných k prodeji", free.length], ["Rezervovaných", count("reserved")],

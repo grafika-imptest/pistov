@@ -1,4 +1,4 @@
-// Printable plot sheet ("Exportovat do PDF"): one A4 page with the plot, its price, the schedule, payment terms
+// Printable plot sheet ("Exportovat do PDF"): one A4 page with the plot, its price, its situation in the site and slope, payment terms
 // and the sales contacts. The browser's print dialog saves it as PDF.
 import { renderChrome } from "../site/chrome.js";
 import { project as P } from "../projects/pistov/project.js";
@@ -6,7 +6,7 @@ import { site, financing } from "../projects/pistov/content.js";
 import { esc } from "../site/ui.js";
 import { m2, STATUS } from "../ui/format.js";
 import { plotDims } from "../ui/panel.js";
-import { scheduleItems } from "../site/people.js";
+import { situationSVG, slopeHTML } from "../ui/situation.js";
 import { LOGO } from "../site/logo.js";
 
 renderChrome({ page: "nabidka", solid: true });
@@ -50,8 +50,8 @@ document.querySelector("[data-print]").innerHTML = `
       <div><dt>Šířka × délka</dt><dd>${dims ? `cca ${dims} m` : "—"}</dd><small>orientačně ze situačního plánu</small></div>
       <div><dt>Rezervační poplatek</dt><dd>${kc(financing.reservationFee)}</dd><small>doplatek po kolaudaci</small></div>
     </dl>
-    <div class="sheet__crops">${crop("aerial", "Letecký pohled")}${crop("plan", "Situační plán")}</div>
-    <section class="sheet__block"><h2>Harmonogram</h2><ol class="plan plan--print">${scheduleItems()}</ol></section>
+    <div class="sheet__crops">${crop("aerial", "Letecký pohled")}<figure class="sheet__crop sheet__situ">${situationSVG(P, plot)}<figcaption>Situace · sever nahoře · vrstevnice po 1 m · šipka = směr spádu</figcaption></figure></div>
+    <section class="sheet__block sheet__slope"><h2>Svažitost</h2>${slopeHTML(plot)}</section>
     <section class="sheet__block sheet__people"><h2>Kontakt – prodej parcel</h2>
       ${site.contacts.map((p) => `<p><b>${esc(p.name)}</b> · ${esc(p.role)}<br>${esc(p.phone)} · ${esc(p.email)}</p>`).join("")}
       <p class="muted">${esc(site.seller.brand)}, ${esc(site.seller.address)} · developer ${esc(site.developer.name)}</p>

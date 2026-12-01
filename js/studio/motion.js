@@ -11,7 +11,7 @@ export function splitLines(root = document) {
     const tmp = document.createElement("div"); let i = 0;
     const lines = el.innerHTML.split(/<br\s*\/?>/i).map((h) => { tmp.innerHTML = h; return tmp.textContent.trim().replace(/(^|\s)([vkszouaiVKSZOUAI])\s+/g, "$1$2 ").split(/[ \t\n]+/).filter(Boolean); });
     el.setAttribute("aria-label", lines.map((l) => l.join(" ")).join(" "));
-    el.innerHTML = lines.map((words) => words.map((w) => `<span class="s-w" aria-hidden="true"><span style="--i:${i++}">${esc(w)}</span></span>`).join(" ")).join("<br>");
+    el.innerHTML = lines.map((words) => words.map((w) => `<span class="s-w" aria-hidden="true"><span style="--i:${i++}">${esc(w)}</span></span>`).join(" ")).join(" <br>");
     el.classList.add("is-split");
   }
 }

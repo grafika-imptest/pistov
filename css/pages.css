@@ -548,7 +548,13 @@ a.edchoice__opt:hover { background: rgba(244, 239, 227, 0.08); }
 .sheet__crops { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 6mm; }
 .sheet__crop { margin: 0; }
 .sheet__crop svg { display: block; width: 100%; aspect-ratio: 4 / 3; background: #eee; }
-.sheet__crop polygon, .sheet__crop circle { fill: rgba(185, 74, 40, 0.35); stroke: #b94a28; stroke-width: 6; vector-effect: non-scaling-stroke; }
+.sheet__situ svg.situ { aspect-ratio: 4 / 3; background: #f3f3f1; }
+.sheet__slope .slope { display: grid; grid-template-columns: 1fr 1.3fr; column-gap: 8mm; align-items: start; }
+.sheet__slope .slope__head, .sheet__slope .slope__scale, .sheet__slope .slope__legend, .sheet__slope .slope__facts { grid-column: 1; }
+.sheet__slope .slope__fig { grid-column: 2; grid-row: 1 / span 4; }
+.sheet__slope .hint { grid-column: 1 / -1; font-size: 9px; }
+.sheet__slope .slope--na { display: block; }
+.sheet__crop:not(.sheet__situ) polygon, .sheet__crop:not(.sheet__situ) circle { fill: rgba(185, 74, 40, 0.35); stroke: #b94a28; stroke-width: 6; vector-effect: non-scaling-stroke; }
 .sheet__crop figcaption { margin-top: 4px; font-size: 10px; color: #666; }
 .sheet__block { margin-bottom: 5mm; }
 .sheet__block h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }

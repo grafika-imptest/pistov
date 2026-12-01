@@ -1,11 +1,12 @@
 // Contextual panel (desktop side panel / mobile bottom sheet). Content follows the active mode.
 import { typesForPlot, canConfigure, plotsForType } from "../core/compat.js";
 import { priceSummary, formatPrice } from "../core/pricing.js";
-import { bbox, toPath, minRect, polyArea } from "../core/geometry.js";
+import { minRect, polyArea } from "../core/geometry.js";
 import { lightbox, img } from "../site/ui.js";
 import { esc, m2, statusBadge, plural, STATUS } from "./format.js";
 import { arrowSVG, draw } from "./sketch.js";
 import { saveButtons } from "../site/collections.js";
+import { situationSVG, slopeHTML } from "./situation.js";
 
 const AREA_BANDS = [
   { id: "s", label: "do 580 m²", test: (a) => a < 580 },
@@ -41,7 +42,6 @@ export class Panel {
       const order = ["peek", "half", "full"]; const cur = root.dataset.sheet;
       this.setSheet(order[(order.indexOf(cur) + 1) % order.length]);
     });
-    this._locatorBox = bbox(this.project.plots.flatMap((p) => (p.geometry ? p.geometry.plan : [])));
   }
 
   setSheet(s) {
@@ -130,7 +130,6 @@ export class Panel {
         <div class="plothead">
           <p class="plothead__no">${plot.no}</p>
           <div>${statusBadge(s)}<p class="plothead__area">${m2(plot.area)}</p></div>
-          ${this._locator(plot)}
         </div>
         ${plot.geometry?.approx ? `<p class="hint">Hranice této parcely je v podkladu jen částečně čitelná – zobrazení je orientační.</p>` : ""}
         ${!plot.geometry ? `<p class="hint">${esc(plot.geometryNote)}</p>` : ""}
@@ -178,28 +177,18 @@ export class Panel {
     return d ? `cca ${d} m<small>orientačně, odečteno ze situačního plánu</small>` : `<span class="muted">doplníme</span>`;
   }
 
-  /** slope and terrain section of the plot (per-plot data from the architect; catalogue section until then) */
+  /** situation of the plot in the whole site (north arrow, contours) and its slope from the terrain model */
   _terrain(plot) {
-    const T = this.project.terrain; if (!T) return "";
-    const t = T.perPlot[plot.no] || {};
-    const sheet = t.section || T.fallbackSections[plot.no % T.fallbackSections.length];
+    const T = this.project.terrain, sheet = T && T.fallbackSections[plot.no % T.fallbackSections.length];
     return `
-      <section class="pn__block terrain">
-        <h3 class="pn__h3">Svažitost</h3>
-        <p class="terrain__text">${t.slope ? `Sklon pozemku: <b>${esc(t.slope)}</b>. ` : ""}${esc(t.text || "Lokalita leží v mírně svažitém terénu a domy jsou do něj osazené podle řezů architekta.")}</p>
-        <button type="button" class="terrain__sheet" data-action="terrain" data-sheet="${sheet}" data-cap="${esc(t.section ? `Parcela č. ${plot.no} – řez terénem` : "Řez terénem – ilustrační řez z katalogu TAM architekti")}">
-          <img src="${img(sheet, "s")}" alt="" loading="lazy" decoding="async"><span class="terrain__zoom">Zvětšit řez</span>
-        </button>
-        ${t.section ? "" : `<p class="hint">${esc(T.note)}</p>`}
+      <section class="pn__block situblock">
+        <h3 class="pn__h3">Situace a svažitost</h3>
+        <figure class="situ-wrap">${situationSVG(this.project, plot)}<figcaption>Parcela č. ${plot.no} v lokalitě · vrstevnice po 1 m · šipka = směr spádu</figcaption></figure>
+        ${slopeHTML(plot)}
+        ${sheet ? `<button type="button" class="link terrain__link" data-action="terrain" data-sheet="${sheet}" data-cap="Řez terénem – ilustrační řez z katalogu TAM architekti">Ilustrační řez lokalitou od architekta <span aria-hidden="true">→</span></button>` : ""}
       </section>`;
   }
 
-  _locator(plot) {
-    const b = this._locatorBox, pad = 60;
-    const paths = this.project.plots.filter((p) => p.geometry).map((p) => `<path d="${toPath(p.geometry.plan)}" class="${p === plot ? "is-sel" : ""}"/>`).join("");
-    const mark = plot.geometry ? "" : `<circle cx="${plot.label.plan[0]}" cy="${plot.label.plan[1]}" r="40" class="is-sel"/>`;
-    return `<svg class="locator" viewBox="${b.x - pad} ${b.y - pad} ${b.w + pad * 2} ${b.h + pad * 2}" role="img" aria-label="Poloha parcely ${plot.no} v celkovém plánu">${paths}${mark}</svg>`;
-  }
   _mainImage(type) { return this.project.houseVariants.find((v) => v.type === type.id).images[0]; }
 
   // ---------- TYPOVÉ DOMY ----------

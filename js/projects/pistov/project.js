@@ -105,6 +105,9 @@ export const project = {
   introVideo: null,
   // home hero (studio): the intro film cut in After Effects (podklady/video, 11/2026) – orbit over the bare plots, plot
   // lines and numbers, houses rise, house types, back to the bare plots – so it loops seamlessly. No sound.
+  // optional quiet instrumental under the home hero – the visitor switches it on (never autoplays). null = no button.
+  // TODO: track with a licence for web use (generated or supplied by the client) → assets/audio/hero-music.mp3
+  heroMusic: null,                         // { src: "assets/audio/hero-music.mp3", title: "…" }
   heroFilm: { hd: "assets/video/hero-loop-1080.mp4", sd: "assets/video/hero-loop-720.mp4", poster: "assets/video/hero-loop-poster.webp" },
   introFilm: {
     src: { hd: "assets/video/intro-1080.mp4", sd: "assets/video/intro-720.mp4" },
