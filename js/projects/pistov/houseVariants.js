@@ -1,6 +1,7 @@
 // Exterior / material variants – one entry per architectural visualisation in the catalogue.
 // Names describe what is visible in the render (catalogue only titles the page "Variace materiálového řešení").
 //
+// images: the FIN render of the type (revize3) and its material variants edited from it in Magnific (tools/build-materials.mjs).
 // timelapse: construction animation from the visualisation team (11/2026, one per house type: aerial → empty plot →
 // shell construction → the final render of that variant). The variant with the animation is listed first = default.
 // plotAt: second at which only the bare plot is visible (same camera in all four) – a house switch starts there.
@@ -13,7 +14,7 @@
 export const houseVariants = [
   // --- Dům A ---
   { id: "A-m2", type: "A", name: "Omítka · tmavá krytina · modřín", swatches: ["#f1eee8", "#3a3d42", "#b07a45"], images: ["A-garden-larch"], timelapse: { kind: "video", src: "assets/timelapse/A.mp4", plotAt: 3.8 } },
-  { id: "A-m1", type: "A", name: "Omítka · pálená taška · šedé dřevo", swatches: ["#f1eee8", "#b4502f", "#8d867b"], images: ["A-garden-warm", "A-street"], timelapse: null },
+  { id: "A-m1", type: "A", name: "Omítka · pálená taška · šedé dřevo", swatches: ["#f1eee8", "#b4502f", "#8d867b"], images: ["A-garden-warm"], timelapse: null },
   { id: "A-m3", type: "A", name: "Omítka · pálená taška", swatches: ["#f3f1ec", "#b8532f", "#f3f1ec"], images: ["A-mat-white-tile"], timelapse: null },
   { id: "A-m4", type: "A", name: "Světlá cihla · tmavá krytina", swatches: ["#d9cdb4", "#3a3d42", "#d9cdb4"], images: ["A-mat-sandbrick"], timelapse: null },
   { id: "A-m5", type: "A", name: "Bílá cihla · světlý plech", swatches: ["#ece8df", "#cfd2d3", "#ece8df"], images: ["A-mat-lightbrick"], timelapse: null },
