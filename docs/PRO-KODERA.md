@@ -112,12 +112,16 @@ Veškerý obsah je oddělený od šablon v `js/projects/pistov/`:
 ## 5. Klíčové funkce k zachování
 
 1. **Mapa parcel (letecký pohled)** – SVG polygony nad obrázkem, hover / klik / klávesnice, stav barvou nebo šrafou, filtry ceny a stavu, pan + zoom, okolí při oddálení (`aerial-surround`).
-2. **Detail parcely** (pravý panel) – výměra, cena, rozměry, stav, typy domů podle typologie, oblíbené, porovnání, Export do PDF, poptávka.
+2. **Detail parcely** (pravý panel) – výměra, cena, rozměry, stav, **situace a svažitost**, typy domů podle typologie, oblíbené, porovnání, Export do PDF, poptávka. Karta ani PDF nemají harmonogram (data by mohla zastarat).
+   - Situace (`js/ui/situation.js`): celá lokalita ze situačního plánu, vybraná parcela, vrstevnice po 1 m, šipka spádu, severka a měřítko 50 m. Stejné SVG je v PDF (`tisk.html`).
+   - Svažitost: sklon v % (proložená rovina), třída (rovina < 3 % · mírný svah < 6 % · svah < 10 % · výraznější), směr spádu, převýšení, nadmořská výška a profil terénu ve směru spádu. Data `js/projects/pistov/terrain.generated.js` z výškového modelu **DMR 5G (ČÚZK)** – generuje `cd tools && node build-terrain.mjs` (stáhne rastr z veřejné služby ČÚZK do `podklady/terrain`). Jde o stávající terén, orientačně; kde je terén uvnitř parcely nerovný (navážky, σ ≥ 0,6 m: parcely 8, 9, 16, 20, 21), sklon se neuvádí.
 3. **Můj návrh** – parcela ↔ parcela + dům. Animace výstavby (video) se přehraje při zobrazení domu; při změně domu na stejné parcele starý dům „zajede do země“ a nový roste od prázdné parcely (`timelapse.plotAt` = 3,8 s).
 4. **Panorama 360°** – WebGL; stanoviště „Střed 60 m“ má vizualizaci zastavěnosti (výchozí), ostatní dronové „Dnes“. Hranice parcel se do panoramatu promítají.
-5. **Hero video** – smyčka, bez zvuku, `autoplay muted playsinline` (bez `autoplay` atributu Chrome video nespustí), pauza mimo obrazovku, při `prefers-reduced-motion` / úspoře dat jen poster.
-6. **Oblíbené a porovnání** – localStorage, ikony v hlavičce.
-7. **Přístupnost** – fokus, ovládání klávesnicí, `prefers-reduced-motion`, alt texty.
+5. **Hero video** – kompaktní claim (`.s-hero--compact`, `?hero=puvodni` ukáže původní velký), smyčka, bez zvuku, `autoplay muted playsinline` (bez `autoplay` atributu Chrome video nespustí), pauza mimo obrazovku, při `prefers-reduced-motion` / úspoře dat jen poster.
+6. **Hudba v hero** (volitelná) – tlačítko „Pustit hudbu“ se zobrazí, jen když je v `project.heroMusic` stopa (`{ src }`). Nikdy nehraje sama, náběh hlasitosti na 35 %, pauza ve skrytém panelu. Stopa zatím chybí (licence pro web).
+7. **Podstránky Studio** – Domy, Lokalita, Financování, Developer, Prodejce mají tmavé hero s fotkou a pruh klíčových údajů jako úvod (`.pagehero--photo`, fotky v `PHOTO` v `tools/build-studio.mjs`, údaje plní `js/site/pagehero.js` z dat). Lokalita má navíc text „Život v Pístově“ (`localityStory` v `content.js`, **návrh AI ke schválení**).
+8. **Oblíbené a porovnání** – localStorage, ikony v hlavičce.
+9. **Přístupnost** – fokus, ovládání klávesnicí, `prefers-reduced-motion`, alt texty.
 
 ---
 
@@ -144,5 +148,7 @@ Veškerý obsah je oddělený od šablon v `js/projects/pistov/`:
 
 - Adresy profilů Facebook / Instagram (firemní i makléřů).
 - Napojení poptávkového formuláře a stavů parcel na CMS.
-- Řez terénem pro každou parcelu (zatím ilustrační řez z katalogu).
+- Řez terénem / výškové osazení od projektanta (zatím svažitost z DMR 5G + ilustrační řez z katalogu).
+- Hudební stopa do hero s licencí pro web.
+- Schválení textu Lokalita (návrh AI).
 - Text zásad ochrany osobních údajů (správce Horák & Vetchý reality – potvrdit).

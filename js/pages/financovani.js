@@ -1,17 +1,21 @@
 import { renderChrome } from "../site/chrome.js";
 import { financing } from "../projects/pistov/content.js";
 import { esc } from "../site/ui.js";
+import { heroStats } from "../site/pagehero.js";
 import { personCard, personByEmail, scheduleItems } from "../site/people.js";
 
 renderChrome({ page: "financovani", solid: true });
 const ex = financing.calculator.example;
+// key terms right in the hero strip (studio); the atelier edition keeps them under the schedule
+const zel = personByEmail("zelena@hvreality.cz");
+const inHero = heroStats([...financing.terms.map(([k, v, n]) => [v, k, n]), ["Monika Zelená", "pomoc s hypotékou", zel ? zel.phone : ""]]);
 const fmt = (v) => new Intl.NumberFormat("cs-CZ", { maximumFractionDigits: 0 }).format(Math.round(v));
 
 document.querySelector("[data-financing]").innerHTML = `
   <div class="wrap">
     <div class="sechead sechead--tight" id="harmonogram"><div><p class="eyebrow">Harmonogram</p><h2 class="h2">Kdy co <em>zaplatíte</em></h2></div><p class="lead">Rezervační poplatek při rezervaci, doplatek kupní ceny až po kolaudaci.</p></div>
     <ol class="plan">${scheduleItems()}</ol>
-    <dl class="finterms">${financing.terms.map(([k, v, n]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd><p>${esc(n)}</p></div>`).join("")}</dl>
+    ${inHero ? "" : `<dl class="finterms">${financing.terms.map(([k, v, n]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd><p>${esc(n)}</p></div>`).join("")}</dl>`}
     <div class="finhelp">
       <div class="finhelp__text"><p class="eyebrow">Pomoc s hypotékou</p><h2 class="h2">Ověříme, <em>na co dosáhnete</em></h2>
         <p class="lead">S hypotékou a ověřením možností financování vám pomůže Monika Zelená z Horák & Vetchý. Zavolejte nebo napište – projde s vámi možnosti ještě před rezervací.</p></div>

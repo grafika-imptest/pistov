@@ -48,8 +48,34 @@ const write = (file, html) => { fs.writeFileSync(`../studio/${file}`, html); out
 fs.mkdirSync("../studio", { recursive: true });
 
 // ---- subpages: identical containers, studio page hero
+// photo heroes of the studio subpages (11/2026 client feedback: the pages looked too white and unfinished at the top)
+const PHOTO = {
+  "financovani.html": ["life-garden", "Rodina na zahradě rodinného domu – ilustrační vizualizace", "60% 55%"],
+  "lokalita.html": ["drone-ponds", "Dronový snímek lokality s rybníky, v pozadí Jihlava", "50% 60%"],
+  "developer.html": ["aerial-empty", "Vizualizace připravených parcel s komunikacemi", "50% 45%"],
+  "prodejce.html": ["hv-branch-jihlava", "Pobočka Horák & Vetchý reality v Jihlavě", "50% 50%"],
+  "domy.html": ["A-garden-larch", "Typový dům A – vizualizace TAM architekti", "50% 60%"],
+};
+const SIZES = { "aerial-empty": [1400, 2200], "life-garden": [960, 1600, 2048] };
+const photoHero = (file, inner) => {
+  const [name, alt, pos] = PHOTO[file], w = SIZES[name] || [960, 1600];
+  return `    <section class="pagehero pagehero--photo">
+      <div class="pagehero__bg"><img src="assets/img/${name}-${w.at(-1)}.webp" srcset="${w.map((x) => `assets/img/${name}-${x}.webp ${x}w`).join(", ")}" sizes="100vw" alt="${alt}" style="object-position:${pos}" fetchpriority="high" decoding="async"></div>
+      <div class="wrap pagehero__grid">
+${inner}
+      </div>
+      <dl class="wrap pagehero__stats" data-pagehero-stats></dl>
+    </section>
+`;
+};
+
 for (const p of pages) {
-  const hero = p.noHero ? "" : `    <section class="pagehero">
+  const crumbs = `<nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Pístov</a><span aria-hidden="true">/</span><span>${p.h1}</span></nav>`;
+  const photo = PHOTO[p.file] && !p.noHero;
+  // with a photo hero the map of the locality moves to the top of the page body
+  const map = photo && p.heroMap ? `<div class="wrap lokmap"><div class="pagehero__map" ${p.heroMap}></div></div>` : "";
+  const hero = photo ? photoHero(p.file, `        <div>${crumbs}<p class="eyebrow">${p.eyebrow}</p><h1 class="pagehero__title">${p.h1}</h1></div>
+        <p class="lead">${p.lead}</p>`) : p.noHero ? "" : `    <section class="pagehero">
       <div class="wrap pagehero__grid${p.heroMap ? " pagehero__grid--map" : ""}">
         <div><nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Pístov</a><span aria-hidden="true">/</span><span>${p.h1}</span></nav>
         <p class="eyebrow">${p.eyebrow}</p><h1 class="pagehero__title">${p.h1}</h1>${p.heroMap ? `<p class="lead">${p.lead}</p>` : ""}</div>
@@ -58,8 +84,8 @@ for (const p of pages) {
 ${p.heroImage ? `      <div class="pagehero__media pagehero__media--${p.heroImage}" aria-hidden="true"></div>\n` : ""}    </section>
 `;
   write(p.file, page({ ...p, title: `${p.title} — Pístov`, script: `js/pages/${p.file.replace(".html", "")}.js`,
-    main: `${hero}    <section class="section pagebody">
-      ${p.body}
+    main: `${hero}    <section class="section pagebody${photo ? " pagebody--photo" : ""}">
+      ${map}${p.body}
     </section>` }));
 }
 
@@ -82,14 +108,9 @@ write("nabidka.html", page({
 write("domy.html", page({
   id: "domy", title: "Typové domy A–D — Pístov",
   desc: "Čtyři typové domy od TAM architekti: dispozice, obestavěné plochy, materiálová řešení a parcely, na které je lze postavit.",
-  main: `    <section class="pagehero">
-      <div class="wrap pagehero__grid">
-        <div><nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Pístov</a><span aria-hidden="true">/</span><span>Typové domy</span></nav>
+  main: `${photoHero("domy.html", `        <div><nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Pístov</a><span aria-hidden="true">/</span><span>Typové domy</span></nav>
         <p class="eyebrow">Typové domy · TAM architekti</p><h1 class="pagehero__title">Čtyři domy, jedna architektonická řeč</h1></div>
-        <p class="lead">Inspirace pro váš dům: typy A až D s dispozičními a materiálovými variantami. Na parcele si ale můžete postavit jakýkoli dům podle svého – vlastní projekt nebo dům od libovolného dodavatele.</p>
-      </div>
-    </section>
-    <div data-s-houses></div>`,
+        <p class="lead">Inspirace pro váš dům: typy A až D s dispozičními a materiálovými variantami. Na parcele si ale můžete postavit jakýkoli dům podle svého – vlastní projekt nebo dům od libovolného dodavatele.</p>`)}    <div data-s-houses></div>`,
   script: "js/studio/domy.js",
 }));
 

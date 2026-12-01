@@ -64,6 +64,8 @@ function editionChoice() {
 
 export function renderChrome({ page = "", solid = false } = {}) {
   home = !page && EDITION === "atelier";
+  // studio subpages with a dark photo hero: header transparent with white text over it, like the home page
+  if (EDITION === "studio" && document.querySelector(".pagehero--photo")) { solid = false; document.body.classList.add("has-photohero"); }
   const nav = EDITION === "studio" ? NAV_STUDIO : NAV;
   document.documentElement.classList.add(`ed-${EDITION}`);
   const header = document.querySelector("[data-topbar]");

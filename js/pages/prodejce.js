@@ -1,6 +1,7 @@
 import { renderChrome, socialLinks } from "../site/chrome.js";
 import { site, seller as D } from "../projects/pistov/content.js";
 import { esc, img, srcset } from "../site/ui.js";
+import { heroStats } from "../site/pagehero.js";
 import { peopleCards, socialIcons } from "../site/people.js";
 
 renderChrome({ page: "prodejce", solid: true });
@@ -8,9 +9,10 @@ const dev = site.seller, tel = (p) => `<a href="tel:${p.replace(/\s/g, "")}">${e
 const pic = (name, alt, sizes, cls = "") => `<img class="${cls}" src="${img(name, "m")}" srcset="${srcset(name)}" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 
 // the seller's logo leads the page hero
-document.querySelector(".pagehero .eyebrow")?.insertAdjacentHTML("beforebegin", `<img class="pagehero__logo" src="${D.logo.dark}" alt="${esc(D.logo.alt)}" width="900" height="529">`);
+document.querySelector(".pagehero .eyebrow")?.insertAdjacentHTML("beforebegin", `<img class="pagehero__logo" src="${document.querySelector(".pagehero--photo") ? D.logo.light : D.logo.dark}" alt="${esc(D.logo.alt)}" width="900" height="529">`);
 document.querySelector(".pagehero__grid > div")?.insertAdjacentHTML("beforeend", socialLinks("social"));
 
+const inHero = heroStats(D.facts.map(([big, small]) => [big, "", small]));
 document.querySelector("[data-seller]").innerHTML = `
   <section class="section section--tight" aria-labelledby="sel-people">
     <div class="wrap">
@@ -20,7 +22,7 @@ document.querySelector("[data-seller]").innerHTML = `
     </div>
   </section>
   <div class="wrap">
-    <ul class="devfacts">${D.facts.map(([big, small]) => `<li><b>${esc(big)}</b><span>${esc(small)}</span></li>`).join("")}</ul>
+    ${inHero ? "" : `<ul class="devfacts">${D.facts.map(([big, small]) => `<li><b>${esc(big)}</b><span>${esc(small)}</span></li>`).join("")}</ul>`}
     <figure class="devfounders">
       ${pic(D.founders.image, D.founders.caption, "(min-width: 1000px) 92vw, 100vw")}
       <figcaption><span class="note">${esc(D.founders.caption)}</span></figcaption>

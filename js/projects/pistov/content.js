@@ -219,6 +219,20 @@ export const builder = {
 
 // Lokalita – piktogramy a stručné informace (zadání klienta 11/2026). Časy jsou údaje klienta; vzdálenosti
 // k místům bez udaného času jsou vzdušnou čarou z OpenStreetMap. Body bez ověřeného údaje mají todo.
+// Locality page – text DRAFTED BY AI (11/2026) for the client's comments, built only from facts already on the web:
+// accessibility and places nearby (below), the ponds and fields seen on the drone photos. To be approved by the client.
+export const localityStory = {
+  draft: "Návrh textu připravený s pomocí AI – čeká na připomínky klienta.",
+  title: "Bydlení na kraji obce, město za humny",
+  lead: "Pístov nabízí to, co hledá většina rodin, které se stěhují z bytu do domu: klidnou ulici bez průjezdné dopravy, výhled do polí a přitom Jihlavu tak blízko, že do práce, školy i na nákup nepotřebujete plánovat celý den.",
+  blocks: [
+    { title: "Příroda hned za plotem", text: "Nová ulice navazuje na okraj obce. Kolem jsou pole a remízky, kousek od parcel leží soustava rybníků. Na procházku se psem nebo s kočárkem vyrazíte přímo od branky." },
+    { title: "Děti do školky za pár minut", text: "Mateřská škola v Telečské ulici je autem asi 2 minuty daleko, základní škola v Seifertově ulici asi 5 minut. Ranní rozvoz dětí tak nezabere víc času než ve městě." },
+    { title: "Jihlava na dosah", text: "Do centra Jihlavy dojedete autem zhruba za 10 minut. Obchodní centrum Aventin i supermarket Albert U Slunce jsou kousek – nákupy zvládnete cestou z práce." },
+    { title: "Autem, autobusem i na kole", text: "Zastávka autobusu na návsi je asi 300 m od parcel. Silnice I/38 s přivaděčem k dálnici D1 je blízko a cyklostezka vede přímo kolem pozemků." },
+  ],
+};
+
 export const access = [
   { icon: "walk", title: "Pěšky", info: "zastávka Pístov, náves – cca 300 m", todo: false },
   { icon: "bus", title: "Autobus", info: "odjezd každou hodinu", todo: true },

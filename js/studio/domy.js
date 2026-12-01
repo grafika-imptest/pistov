@@ -6,11 +6,21 @@ import { saveButtons, bindSaveButtons, syncSaveButtons, collections, COMPARE_MAX
 import { img, srcset, esc, lightbox, isDrawing, toast } from "../site/ui.js";
 import { plural } from "../ui/format.js";
 import { reveal } from "./motion.js";
+import { heroStats } from "../site/pagehero.js";
 
 renderChrome({ page: "domy" });
 const root = document.querySelector("[data-s-houses]");
 const areaOf = (t, l) => (l.builtUpArea !== undefined ? l.builtUpArea : t.builtUpArea);
 
+{
+  const areas = P.houseTypes.map((t) => t.builtUpArea);
+  heroStats([
+    [String(P.houseTypes.length), "typové domy", P.houseTypes.map((t) => t.id).join(" · ")],
+    [`${Math.min(...areas)}–${Math.max(...areas)} m²`, "obestavěná plocha", "podle typu domu"],
+    [String(P.houseVariants.length), "materiálových řešení", "vizualizace TAM architekti"],
+    ["podle svého", "na parcele postavíte", "typy A–D jsou inspirace"],
+  ]);
+}
 root.innerHTML = `
   <nav class="s-subnav" aria-label="Typy domů"><div class="wrap">${P.houseTypes.map((t) => `<a href="#dum-${t.id.toLowerCase()}"><b>${t.id}</b><span>${esc(t.tagline)}</span></a>`).join("")}</div></nav>
   ${P.houseTypes.map((t) => {

@@ -1,6 +1,7 @@
 import { renderChrome } from "../site/chrome.js";
 import { builder as B } from "../projects/pistov/content.js";
 import { esc, img, srcset } from "../site/ui.js";
+import { heroStats } from "../site/pagehero.js";
 
 renderChrome({ page: "developer", solid: true });
 const pic = (name, alt, sizes) => `<img src="${img(name, "m")}" srcset="${srcset(name)}" sizes="${sizes}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
@@ -8,9 +9,10 @@ const pic = (name, alt, sizes) => `<img src="${img(name, "m")}" srcset="${srcset
 // the developer's logo leads the page hero
 document.querySelector(".pagehero .eyebrow")?.insertAdjacentHTML("beforebegin", `<img class="pagehero__logo pagehero__logo--wide" src="${B.logo}" alt="START Zelený" width="1011" height="216">`);
 
+const inHero = heroStats(B.facts.map(([big, small]) => [big, "", small]));
 document.querySelector("[data-builder]").innerHTML = `
   <div class="wrap">
-    <ul class="devfacts">${B.facts.map(([big, small]) => `<li><b>${esc(big)}</b><span>${esc(small)}</span></li>`).join("")}</ul>
+    ${inHero ? "" : `<ul class="devfacts">${B.facts.map(([big, small]) => `<li><b>${esc(big)}</b><span>${esc(small)}</span></li>`).join("")}</ul>`}
   </div>
 
   <section class="section section--tight" aria-labelledby="sz-pistov">
