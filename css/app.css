@@ -402,6 +402,8 @@ body:has(.explorer:is([data-view="plan"], .is-static-view)) .topbar:not(.is-soli
 .tl[data-phase="built"][data-source="schematic"] .tl__drawing, .tl[data-phase="built"][data-source="render"] .tl__drawing, .tl[data-phase="built"][data-source="frames"] .tl__drawing, .tl[data-phase="built"][data-source="video"] .tl__drawing { inset: auto auto 14px 14px; width: min(30%, 260px); height: auto; aspect-ratio: 3 / 2; background: var(--paper); box-shadow: var(--shadow-2); border-radius: var(--r-xs); z-index: 3; }
 .tl[data-source="video"]:not([data-phase="built"]) .tl__drawing, .tl[data-source="frames"]:not([data-phase="built"]) .tl__drawing, .tl[data-source="poster"] .tl__drawing { opacity: 0; }
 .tl__final { z-index: 2; }
+.tl__final--next { z-index: 3; transition: opacity 700ms var(--ease-out, ease-out) !important; } /* material crossfade (timelapse.js _swapMaterial) */
+@media (prefers-reduced-motion: reduce) { .tl__final--next { transition: none !important; } }
 .tl__media { z-index: 2; }
 .tl__media video { position: absolute; inset: 0; }
 .tl__media video.is-sinking { animation: tl-sink 650ms cubic-bezier(.55, 0, .75, .4) forwards; }

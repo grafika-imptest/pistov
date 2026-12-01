@@ -140,7 +140,7 @@ Veškerý obsah je oddělený od šablon v `js/projects/pistov/`:
 - Obrázky jsou ve formátu WebP ve více šířkách, v HTML přes `srcset` (`assets/img/<nazev>-<šířka>.webp`).
 - Hero video: `hero-loop-1080.mp4` (desktop) / `hero-loop-720.mp4` (mobil), H.264, bez zvuku, `faststart`.
 - Animace výstavby: `assets/timelapse/A–D.mp4` (1080p, 7,1 s). Server musí podporovat **HTTP Range** (kvůli přetáčení na 3,8 s) – GitHub Pages i běžné hostingy ano.
-- Materiálové varianty domů = finální rendery FIN upravené v Magnificu (jen fasáda, střecha, obklad; `tools/build-materials.mjs`, originály 2752 px v `podklady/materialy-magnific`).
+- Materiálové varianty domů = finální rendery FIN upravené v Magnificu (jen fasáda, střecha, obklad; `tools/build-materials.mjs`, originály 2752 px v `podklady/materialy-magnific`). Skript každou variantu **přiloží na FIN render** (měřítko + posun podle korelace hran), aby dům při přepnutí materiálu zůstal na stejném místě. V konfigurátoru se při změně materiálu na stejné parcele animace výstavby nepouští – nový obrázek se jen prolne (700 ms, `TimelapseStage._swapMaterial`).
 - Originály ve vysokém rozlišení (vizualizace 4356 px, panorama 14 400 px, rendery 3840 px) jsou v `podklady/` – předají se zvlášť.
 
 ---

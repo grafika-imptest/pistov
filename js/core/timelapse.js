@@ -92,6 +92,12 @@ export class TimelapseStage {
 
   /** ctx: { plot, type, layout, variant }, state: "plot" | "house" */
   async show(ctx, state) {
+    // another material of the same house on the same plot, house already standing: no construction animation again,
+    // the new render just crossfades over the current picture (the variants are registered onto the same frame)
+    const prevCtx = this.ctx;
+    const materialSwap = state === "house" && this.state === "house" && this.els.root.dataset.phase === "built" && prevCtx
+      && ctx.plot === prevCtx.plot && ctx.type === prevCtx.type && ctx.variant && ctx.variant !== prevCtx.variant;
+    if (materialSwap) return this._swapMaterial(ctx);
     this.ctrl?.abort();
     const ctrl = (this.ctrl = new AbortController());
     const run = ++this.run;
@@ -156,7 +162,41 @@ export class TimelapseStage {
     }
   }
 
-  replay() { if (this.ctx) this.show(this.ctx, "house"); }
+  replay() { if (this.ctx) { this.state = "replay"; this.show(this.ctx, "house"); } }
+
+  /** crossfade to another material variant – the old picture (video's last frame or render) stays under it */
+  async _swapMaterial(ctx) {
+    this.ctrl?.abort();
+    const ctrl = (this.ctrl = new AbortController()), run = ++this.run;
+    this.ctx = ctx;
+    const root = this.els.root, img = this.els.final, variant = ctx.variant;
+    const src = this.project.img(variant.images[0], 1600);
+    // finish a crossfade still running: its picture becomes the base
+    const running = root.querySelector(".tl__final--next");
+    if (running) { img.style.transition = "none"; img.srcset = running.srcset; img.src = running.src; img.classList.add("is-on"); void img.offsetWidth; img.style.transition = ""; running.remove(); }
+    const next = img.cloneNode();
+    next.removeAttribute("data-tl-final"); next.classList.remove("is-on"); next.classList.add("tl__final--next");
+    next.srcset = this.project.imgSet(variant.images[0], [480, 960, 1600]); next.sizes = img.sizes || "(min-width: 1000px) 62vw, 100vw";
+    next.src = src; next.alt = `Vizualizace: ${ctx.type?.name}, ${variant.name}`;
+    await next.decode().catch(() => {});
+    if (ctrl.signal.aborted || run !== this.run) return;
+    img.after(next);
+    requestAnimationFrame(() => requestAnimationFrame(() => next.classList.add("is-on")));
+    const done = () => {
+      if (run !== this.run || !next.isConnected) return;
+      // the base takes over the new picture instantly (no fade of its own), then the top layer goes
+      img.style.transition = "none";
+      img.srcset = next.srcset; img.sizes = next.sizes; img.src = next.src; img.alt = next.alt; img.dataset.kind = "render";
+      img.classList.add("is-on"); void img.offsetWidth;
+      requestAnimationFrame(() => { img.style.transition = ""; });
+      this.player?.dispose(); this.player = null; root.dataset.source = "render";
+      next.remove();
+    };
+    next.addEventListener("transitionend", done, { once: true });
+    setTimeout(done, 1200); // no transition (reduced motion) → still settle
+    root.dataset.phase = "built";
+    this.onPhase?.("built");
+  }
 
   /** warm the cache while the visitor looks at the empty plot, so the toggle starts without delay */
   _prefetch(tl) {
