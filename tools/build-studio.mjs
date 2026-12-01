@@ -93,7 +93,7 @@ ${p.heroImage ? `      <div class="pagehero__media pagehero__media--${p.heroImag
 write("index.html", page({
   id: "home", title: "Pístov — parcely a rodinné domy u Jihlavy", bodyClass: "s-homepage",
   desc: "62 parcel pro rodinné domy v Pístově u Jihlavy. Vyberte si parcelu a postavte na ní dům podle svých představ.",
-  preload: `  <link rel="preload" as="image" href="assets/video/hero-loop-poster.webp" fetchpriority="high">\n`,
+  preload: `  <link rel="preload" as="image" href="assets/video/hero-loop-poster.webp?v=3" fetchpriority="high">\n`,
   main: fs.readFileSync("studio/home.html", "utf8"), script: "js/studio/home.js",
 }));
 
