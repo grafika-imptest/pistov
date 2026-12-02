@@ -864,3 +864,13 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 /* Kontakty: the red enquiry band runs straight into the footer – no white strip below it */
 .ed-studio .pagebody:has(.contacts__form) { padding-bottom: 0; }
 .ed-studio .pagebody:has(.contacts__form) .contacts { margin-bottom: 0; }
+/* slim page header for the tool pages (Oblíbené, Porovnání) – title and lead on one row */
+.ed-studio .pagehero--compact { padding: calc(var(--topbar-h) + clamp(20px, 2.4vw, 36px)) 0 clamp(20px, 2.4vw, 32px); }
+.ed-studio .pagehero--compact .pagehero__grid { align-items: end; }
+.ed-studio .pagehero--compact .pagehero__grid > div { grid-column: 1 / span 6; }
+.ed-studio .pagehero--compact .crumbs { margin-bottom: 10px; }
+.ed-studio .pagehero--compact .eyebrow { margin-bottom: 6px; }
+.ed-studio .pagehero--compact .pagehero__title { font-size: clamp(2rem, 1rem + 2.4vw, 3.4rem); line-height: 1; }
+.ed-studio .pagehero--compact .lead { grid-column: 7 / -1; margin: 0; font-size: 1rem; }
+.ed-studio .pagehero--compact + .pagebody { padding-top: clamp(24px, 3vw, 40px); }
+@media (max-width: 899px) { .ed-studio .pagehero--compact .pagehero__grid > div, .ed-studio .pagehero--compact .lead { grid-column: 1 / -1; } .ed-studio .pagehero--compact .lead { margin-top: 10px; } }

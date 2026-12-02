@@ -50,6 +50,8 @@ const write = (file, html) => { fs.writeFileSync(`../studio/${file}`, html); out
 fs.mkdirSync("../studio", { recursive: true });
 
 // ---- subpages: identical containers, studio page hero
+// tool pages (favourites, comparison): a slim header, the tool itself matters
+const COMPACT = new Set(["porovnani.html", "oblibene.html"]);
 // photo heroes of the studio subpages (11/2026 client feedback: the pages looked too white and unfinished at the top)
 const PHOTO = {
   "financovani.html": ["life-garden", "Rodina na zahradě rodinného domu – ilustrační vizualizace", "60% 55%"],
@@ -79,7 +81,7 @@ for (const p of pages) {
   // with a photo hero the map of the locality moves to the top of the page body
   const map = photo && p.heroMap ? `<div class="wrap lokmap"><div class="pagehero__map" ${p.heroMap}></div></div>` : "";
   const hero = photo ? photoHero(p.file, `        <div>${crumbs}<p class="eyebrow">${p.eyebrow}</p><h1 class="pagehero__title">${p.h1}</h1></div>
-        <p class="lead">${p.lead}</p>`) : p.noHero ? "" : `    <section class="pagehero">
+        <p class="lead">${p.lead}</p>`) : p.noHero ? "" : `    <section class="pagehero${COMPACT.has(p.file) ? " pagehero--compact" : ""}">
       <div class="wrap pagehero__grid${p.heroMap ? " pagehero__grid--map" : ""}">
         <div><nav class="crumbs" aria-label="Drobečková navigace"><a href="index.html">Pístov</a><span aria-hidden="true">/</span><span>${p.h1}</span></nav>
         <p class="eyebrow">${p.eyebrow}</p><h1 class="pagehero__title">${p.h1}</h1>${p.heroMap ? `<p class="lead">${p.lead}</p>` : ""}</div>
