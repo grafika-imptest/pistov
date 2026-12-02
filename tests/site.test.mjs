@@ -130,7 +130,7 @@ test("studio edition: every page exists, resolves against the root and loads the
     const html = read(`studio/${f}`);
     assert.match(html, /data-edition="studio"/, f);
     assert.match(html, /<base href="\.\.\/">/, f);
-    assert.match(html, /href="css\/studio\.css"/, f);
+    assert.match(html, /href="css\/studio\.css(\?v=\d+)?"/, f);
     const src = html.match(/<script type="module" src="([^"]+)"/)[1];
     assert.ok(exists(src), `${f} → ${src}`);
   }
