@@ -131,7 +131,7 @@ test("studio edition: every page exists, resolves against the root and loads the
     assert.match(html, /data-edition="studio"/, f);
     assert.match(html, /<base href="\.\.\/">/, f);
     assert.match(html, /href="css\/studio\.css(\?v=\d+)?"/, f);
-    const src = html.match(/<script type="module" src="([^"]+)"/)[1];
+    const src = html.match(/<script type="module" src="([^"?]+)/)[1]; // without the ?v= cache-busting stamp
     assert.ok(exists(src), `${f} → ${src}`);
   }
   // the offer page runs the very same explorer app as the ateliér home page
