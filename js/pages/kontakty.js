@@ -4,10 +4,16 @@ import { site } from "../projects/pistov/content.js";
 import { validate } from "../ui/enquiry.js";
 import { esc } from "../site/ui.js";
 import { mountLocationMap } from "../site/map.js";
+import { heroStats } from "../site/pagehero.js";
 
 renderChrome({ page: "kontakty", solid: true });
 const { lat, lon } = site.location;
 const card = (title, c, extra = "") => `<div class="contact"><p class="eyebrow">${title}</p>${c.logo ? `<img class="contact__logo" src="${c.logo}" alt="${esc(c.brand)}" width="900" height="529">` : ""}<p class="contact__name">${esc(c.brand || c.name)}</p><p>${esc(c.address)}</p><p class="muted">${esc(c.role)}</p>${extra}</div>`;
+// contact facts in the photo hero strip (studio): both brokers and the seller's office
+heroStats([
+  ...site.contacts.map((p) => [p.phone, p.name.replace(/^Ing\. /, ""), p.role]),
+  [site.seller.address.trim().split(" ").pop(), "kancelář prodejce", site.seller.address], // big: the town (last word)
+]);
 const sel = site.seller, dev = site.developer, tel = (p) => `<a href="tel:${p.replace(/\s/g, "")}">${p}</a>`;
 
 document.querySelector("[data-contacts]").innerHTML = `

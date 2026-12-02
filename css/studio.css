@@ -837,6 +837,7 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
   .pagehero__stats { grid-template-columns: 1fr 1fr; }
   .pagehero__stats div:nth-child(3) { padding-left: 0; border-left: 0; }
   .pagehero__stats div:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, 0.16); }
+  .pagehero__stats b { font-size: 1.25rem; white-space: nowrap; }
   .ed-studio .pagehero--photo { min-height: 0; padding-top: calc(var(--topbar-h) + 180px); }
 }
 /* the header goes white over the photo, like on the home page */

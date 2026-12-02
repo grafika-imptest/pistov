@@ -55,8 +55,10 @@ const PHOTO = {
   "developer.html": ["aerial-empty", "Vizualizace připravených parcel s komunikacemi", "50% 45%"],
   "prodejce.html": ["hv-branch-jihlava", "Pobočka Horák & Vetchý reality v Jihlavě", "50% 50%"],
   "domy.html": ["A-garden-larch", "Typový dům A – vizualizace TAM architekti", "50% 60%"],
+  // first frame of the intro film v4 (12/2026): the prepared plots from the drone
+  "kontakty.html": ["plots-drone", "Vizualizace připravených parcel z dronu", "50% 55%"],
 };
-const SIZES = { "aerial-empty": [1400, 2200], "life-garden": [960, 1600, 2048] };
+const SIZES = { "aerial-empty": [1400, 2200], "life-garden": [960, 1600, 2048], "plots-drone": [960, 1600, 1920] };
 const photoHero = (file, inner) => {
   const [name, alt, pos] = PHOTO[file], w = SIZES[name] || [960, 1600];
   return `    <section class="pagehero pagehero--photo">
