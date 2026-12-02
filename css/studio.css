@@ -874,3 +874,37 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 .ed-studio .pagehero--compact .lead { grid-column: 7 / -1; margin: 0; font-size: 1rem; }
 .ed-studio .pagehero--compact + .pagebody { padding-top: clamp(24px, 3vw, 40px); }
 @media (max-width: 899px) { .ed-studio .pagehero--compact .pagehero__grid > div, .ed-studio .pagehero--compact .lead { grid-column: 1 / -1; } .ed-studio .pagehero--compact .lead { margin-top: 10px; } }
+
+/* ---------- "Můj návrh" stage in the web's style (12/2026: no catalogue paper, typewriter or handwriting) ---------- */
+.ed-studio .tl__frame { background: #fff; border-color: var(--s-line); border-radius: 2px; }
+.ed-studio .site__ctx path { stroke: #d7dade; }
+.ed-studio .site__ctx text { fill: #a3a8ae; font-family: var(--s-text); font-weight: 500; }
+.ed-studio .site__plot { fill: var(--s-accent-soft); stroke: var(--s-accent); }
+.ed-studio .site__plot-trace { stroke: var(--s-accent); }
+.ed-studio .site__dims text { font-family: var(--s-text); font-weight: 600; fill: var(--s-ink); letter-spacing: -0.01em; }
+.ed-studio .site__no { font-family: var(--s-display); font-weight: 500; letter-spacing: -0.04em; fill: var(--s-ink); }
+.ed-studio .site__area { font-family: var(--s-mono); font-weight: 500; fill: var(--s-mute); letter-spacing: 0.04em; text-transform: uppercase; }
+.ed-studio .site__north circle { stroke: var(--s-ink); } .ed-studio .site__north path, .ed-studio .site__north text { fill: var(--s-ink); }
+.ed-studio .site__north text, .ed-studio .site__scale text { font-family: var(--s-text); font-weight: 600; }
+.ed-studio .site__note text { font-family: var(--s-mono); fill: var(--s-accent); }
+.ed-studio .tl__note { display: none; } /* the handwritten hint belonged to the catalogue look */
+/* the plot inset over the house render moved to the panel (step 1) */
+.ed-studio .tl[data-phase="built"] .tl__drawing { opacity: 0; visibility: hidden; }
+.ed-studio .cfg__no { font-family: var(--s-display); font-weight: 500; color: var(--s-accent); font-size: 1.25rem; }
+.cfg__crop { margin: 10px 0 8px; }
+.cfg__crop .sheet__crop svg { border-radius: 2px; }
+
+/* 12/2026: never a greyed word inside a heading, anywhere (incl. the enquiry and dark sections) */
+.ed-studio h1 em, .ed-studio h2 em, .ed-studio h3 em, .ed-studio .h2 em, .ed-studio .section--ink .h2 em, .ed-studio .domy .h2 em { color: inherit; font-style: normal; }
+/* enquiry on the offer page: always brick red, like the contacts page – reads as a call to action */
+.ed-studio .poptavka { background: var(--s-accent); }
+.ed-studio .poptavka .h2, .ed-studio .poptavka .lead { color: #fff; }
+.ed-studio .poptavka .eyebrow, .ed-studio .poptavka .poptavka__more { color: rgba(255, 255, 255, 0.82); }
+.ed-studio .poptavka .poptavka__more .link { color: #fff; }
+/* the two toggle buttons have different label lengths now ("Pouze parcela" / "Dům") → equal halves so the ink fits */
+.ed-studio .vis-toggle { display: inline-grid; grid-template-columns: 1fr 1fr; }
+.ed-studio .vis-toggle button { padding: 0 20px; white-space: nowrap; }
+/* enquiry summary on the red band: lighter labels */
+.ed-studio .poptavka .ecard__facts dt, .ed-studio .poptavka .ecard .eyebrow { color: rgba(255, 255, 255, 0.78); }
+.ed-studio .poptavka .ecard__title, .ed-studio .poptavka .ecard__facts dd, .ed-studio .poptavka .ecard .link, .ed-studio .poptavka .muted { color: #fff; }
+.ed-studio .poptavka .ecard { border-color: rgba(255, 255, 255, 0.35); }

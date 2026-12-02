@@ -10,7 +10,7 @@ export class Stage {
       <div class="stage__bar">
         <div class="vis-toggle" role="group" aria-label="Zobrazení">
           <button type="button" data-vis="plot" aria-pressed="true">Pouze parcela</button>
-          <button type="button" data-vis="house" aria-pressed="false">Parcela + dům</button>
+          <button type="button" data-vis="house" aria-pressed="false">Dům</button>
           <span class="vis-toggle__ink" aria-hidden="true"></span>
         </div>
         <button type="button" class="btn btn--ghost btn--sm stage__replay" data-replay hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg><span class="stage__replay-label">Přehrát stavbu znovu</span></button>

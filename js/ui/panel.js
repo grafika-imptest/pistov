@@ -7,6 +7,7 @@ import { esc, m2, statusBadge, plural, STATUS } from "./format.js";
 import { arrowSVG, draw } from "./sketch.js";
 import { saveButtons } from "../site/collections.js";
 import { situationSVG, slopeHTML } from "./situation.js";
+import { plotCrop } from "./plotcrop.js";
 
 const AREA_BANDS = [
   { id: "s", label: "do 580 m²", test: (a) => a < 580 },
@@ -256,6 +257,7 @@ export class Panel {
       <ol class="cfg">
         <li class="cfg__step"><span class="cfg__no">1</span><div class="cfg__body"><h3>Parcela</h3>
           <p class="cfg__val">č. ${plot.no} · ${m2(plot.area)} · ${STATUS[s].label}</p>
+          <div class="cfg__crop">${plotCrop(P, plot, "aerial", "Letecký pohled", { zoom: 3.2, caption: false })}</div>
           <button type="button" class="link" data-action="mode-plots">Změnit parcelu</button></div></li>
         <li class="cfg__step"><span class="cfg__no">2</span><div class="cfg__body"><h3 id="cfg-type">Typový dům <small class="cfg__tag">inspirace</small></h3>
           <div class="seg" role="radiogroup" aria-labelledby="cfg-type">${types.map(({ type: t, allowed, reason }) => `

@@ -62,22 +62,3 @@ f.addEventListener("submit", (e) => {
   done.innerHTML = `<p class="form__done-title">Děkujeme, ${esc(v.name.split(" ")[0])}.</p><p><b>Ukázkový režim:</b> zpráva nebyla nikam odeslána – formulář zatím není napojený na server ani e-mail.</p>`;
   done.focus();
 });
-
-// the enquiry band turns brick red while it scrolls into view: --p 0 → 1 between the moment its top enters the
-// viewport and the moment it reaches ~35 % of the viewport height (smoothstep), so it is fully red at #formular
-{
-  const band = document.querySelector(".contacts__form");
-  if (band) {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const vh = innerHeight, top = band.getBoundingClientRect().top;
-      let p = Math.min(1, Math.max(0, (vh - top) / (vh * 0.65)));
-      p = p * p * (3 - 2 * p);
-      band.style.setProperty("--p", p.toFixed(3));
-    };
-    addEventListener("scroll", () => { raf ||= requestAnimationFrame(update); }, { passive: true });
-    addEventListener("resize", update);
-    update();
-  }
-}
