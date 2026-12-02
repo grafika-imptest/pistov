@@ -123,7 +123,7 @@ export function renderChrome({ page = "", solid = false } = {}) {
   renderFooter();
   updateCounts();
   initSmoothScroll(); // Lenis – ateliér edition, desktop only
-  if (EDITION === "studio") { keepLinksInEdition(); studioHeader(header, solid); }
+  if (EDITION === "studio") { keepLinksInEdition(); studioHeader(header, solid); import("../studio/submotion.js").then((m) => m.subpageMotion()).catch(() => {}); }
   // the configuration lives in the URL and changes while browsing → resolve the switch target at click time
   if (!document._edSwitch) {
     document._edSwitch = true;
