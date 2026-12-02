@@ -861,3 +861,6 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 .lokstory__blocks p { margin: 0; color: var(--s-ink-2, #555); line-height: 1.6; }
 @media (max-width: 899px) { .lokstory__head, .lokstory__blocks { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .lokstory__blocks { grid-template-columns: 1fr; } }
+/* Kontakty: the red enquiry band runs straight into the footer – no white strip below it */
+.ed-studio .pagebody:has(.contacts__form) { padding-bottom: 0; }
+.ed-studio .pagebody:has(.contacts__form) .contacts { margin-bottom: 0; }
