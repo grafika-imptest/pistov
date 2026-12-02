@@ -270,6 +270,15 @@ html.has-menu { overflow: hidden; }
 .contacts__form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(64px, 8vw, 120px); padding-top: clamp(48px, 6vw, 88px); border-top: 1px solid var(--line); scroll-margin-top: calc(var(--topbar-h) + 16px); }
 .contacts__form .form { border: 1px solid var(--line); background: #fffdf8; }
 @media (max-width: 899px) { .contacts, .contacts__form { grid-template-columns: 1fr; } }
+/* the enquiry band turns brick red as it scrolls into view – --p (0 → 1) is set by js/pages/kontakty.js.
+   Full-bleed via a clipped box-shadow (no horizontal overflow); the form card itself stays white. */
+.contacts__form { --p: 0; --band: color-mix(in srgb, var(--red) calc(var(--p) * 100%), transparent);
+  padding-bottom: clamp(48px, 6vw, 88px); background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax);
+  border-top-color: color-mix(in srgb, var(--line) calc((1 - var(--p)) * 100%), transparent); }
+.contacts__form > div { color: color-mix(in srgb, #fff calc(var(--p) * 100%), var(--ink)); }
+.contacts__form > div .eyebrow { color: color-mix(in srgb, rgba(255, 255, 255, 0.8) calc(var(--p) * 100%), var(--ink-2)); }
+.contacts__form > div .lead, .contacts__form > div .h2, .contacts__form > div .link { color: inherit; }
+.contacts__form .form { box-shadow: 0 24px 60px -24px rgba(60, 20, 8, calc(var(--p) * 0.45)); }
 
 /* ---------------- favourites ---------------- */
 .favgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: clamp(16px, 2vw, 28px); }
