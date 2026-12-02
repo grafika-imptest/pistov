@@ -577,15 +577,42 @@ a.edchoice__opt:hover { background: rgba(244, 239, 227, 0.08); }
 .plan--print .plan__title { font-size: 13px; }
 .plan--print .plan__text { font-size: 11px; }
 .plan--print .plan__now { display: none; }
-.sheet__people { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
-.sheet__people h2, .sheet__people .muted { grid-column: 1 / -1; }
-.sheet__people p { margin: 0 0 6px; font-size: 12px; line-height: 1.5; }
-.sheet__foot { padding-top: 4mm; border-top: 1px solid #ddd; font-size: 9.5px; color: #666; }
-@media (max-width: 700px) { .sheet { padding: 20px 16px; } .sheet__facts { grid-template-columns: 1fr 1fr; } .sheet__crops, .sheet__people { grid-template-columns: 1fr; } }
+/* contact block: dark band with the brokers' photos (like the site footer) */
+.sheet__contact { display: grid; grid-template-columns: 0.8fr 1.6fr; gap: 6mm; align-items: center; margin: 2mm 0 5mm; padding: 6mm; background: #0e0f11; color: #fff; border-radius: 2px; }
+.sheet__kicker { margin: 0 0 4px; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: #e3a084; }
+.sheet__contact-head h2 { margin: 0 0 6px; font-family: "Schibsted Grotesk", "Inter", sans-serif; font-weight: 500; font-size: 24px; line-height: 1.05; letter-spacing: -0.03em; text-transform: none; color: #fff; }
+.sheet__contact-head p:last-child { margin: 0; font-size: 11px; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
+.sheet__people { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.sheet__person { display: grid; grid-template-columns: 22mm 1fr; gap: 3.5mm; align-items: center; }
+.sheet .sheet__person img { width: 22mm; height: 27mm; object-fit: cover; object-position: 50% 20%; border-radius: 2px; max-width: none; }
+.sheet__pname { margin: 0; font-family: "Schibsted Grotesk", "Inter", sans-serif; font-weight: 500; font-size: 14px; letter-spacing: -0.01em; }
+.sheet__prole { margin: 1px 0 6px; font-size: 9.5px; line-height: 1.35; color: rgba(255, 255, 255, 0.62); }
+.sheet__pline { margin: 0; font-size: 11.5px; line-height: 1.45; font-weight: 500; }
+.sheet__foot { display: grid; grid-template-columns: auto 1fr; gap: 6mm; align-items: center; padding-top: 4mm; border-top: 1px solid #ddd; color: #555; }
+.sheet__foot-brands { display: flex; align-items: center; gap: 4mm; padding-right: 6mm; border-right: 1px solid #ddd; }
+.sheet__logo--sm svg { height: 22px; width: auto; display: block; }
+.sheet .sheet__partner--sm { height: 22px; }
+.sheet__foot-info p { margin: 0; font-size: 10px; line-height: 1.5; }
+.sheet__foot-info b { color: #111; font-weight: 600; }
+.sheet__foot .sheet__fine { margin-top: 2px; font-size: 8.5px; color: #888; }
+@media (max-width: 700px) { .sheet { padding: 20px 16px; } .sheet__facts { grid-template-columns: 1fr 1fr; } .sheet__crops, .sheet__people, .sheet__contact, .sheet__foot { grid-template-columns: 1fr; } .sheet__foot-brands { border-right: 0; } }
 @page { size: A4; margin: 0; }
 @media print {
   body[data-page="tisk"] > *:not(main), body[data-page="tisk"] .sheet-tools, body[data-page="tisk"] .skip-link, #sitemenu, .cookiebar, .sitetoast { display: none !important; }
   body[data-page="tisk"] main, body[data-page="tisk"] .pagebody, body[data-page="tisk"] .printpage { padding: 0 !important; margin: 0 !important; }
-  body[data-page="tisk"] .sheet { box-shadow: none; max-width: none; width: 210mm; min-height: 297mm; }
+  @page { size: A4; margin: 0; }
+  body[data-page="tisk"] .sheet { box-shadow: none; max-width: none; width: 210mm; height: 297mm; min-height: 0; overflow: hidden; padding: 9mm 11mm !important; }
+  /* everything on ONE A4: tighter rhythm, smaller crops and slope block */
+  body[data-page="tisk"] .sheet__head { padding-bottom: 3mm; }
+  body[data-page="tisk"] .sheet__title { margin: 3mm 0 2mm; }
+  body[data-page="tisk"] .sheet__title h1 { font-size: 30px; }
+  body[data-page="tisk"] .sheet__facts { margin-bottom: 3mm; }
+  body[data-page="tisk"] .sheet__crops { margin-bottom: 3mm; }
+  body[data-page="tisk"] .sheet__crop svg { aspect-ratio: 16 / 10; }
+  body[data-page="tisk"] .sheet__block { margin-bottom: 3mm; }
+  body[data-page="tisk"] .slope__big { font-size: 1.9rem; }
+  body[data-page="tisk"] .slope__profile { height: 54px; }
+  body[data-page="tisk"] .sheet__contact { margin: 1mm 0 3mm; padding: 4.5mm 5mm; }
+  body[data-page="tisk"] .sheet__foot { padding-top: 3mm; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }

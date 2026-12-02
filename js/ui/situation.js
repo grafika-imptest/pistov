@@ -74,7 +74,7 @@ export function slopeHTML(plot) {
       <dl class="slope__facts">
         <div><dt>Převýšení</dt><dd>cca ${nf(t.drop)} m</dd></div>
         <div><dt>Spád</dt><dd>${t.dirText}</dd></div>
-        <div><dt>Nadmořská výška</dt><dd>cca ${t.z} m n. m.</dd></div>
+        <div><dt>Nadm. výška</dt><dd>cca ${t.z}&nbsp;m&nbsp;n.&nbsp;m.</dd></div>
       </dl>
       <p class="hint">${src}</p>
     </div>`;

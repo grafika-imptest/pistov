@@ -3,7 +3,7 @@
 import { renderChrome } from "../site/chrome.js";
 import { project as P } from "../projects/pistov/project.js";
 import { site, financing } from "../projects/pistov/content.js";
-import { esc } from "../site/ui.js";
+import { esc, img } from "../site/ui.js";
 import { m2, STATUS } from "../ui/format.js";
 import { plotDims } from "../ui/panel.js";
 import { situationSVG, slopeHTML } from "../ui/situation.js";
@@ -43,11 +43,21 @@ document.querySelector("[data-print]").innerHTML = `
     </dl>
     <div class="sheet__crops">${crop("aerial", "Letecký pohled")}<figure class="sheet__crop sheet__situ">${situationSVG(P, plot)}<figcaption>Situace · sever nahoře · vrstevnice po 1 m · šipka = směr spádu</figcaption></figure></div>
     <section class="sheet__block sheet__slope"><h2>Svažitost</h2>${slopeHTML(plot)}</section>
-    <section class="sheet__block sheet__people"><h2>Kontakt – prodej parcel</h2>
-      ${site.contacts.map((p) => `<p><b>${esc(p.name)}</b> · ${esc(p.role)}<br>${esc(p.phone)} · ${esc(p.email)}</p>`).join("")}
-      <p class="muted">${esc(site.seller.brand)}, ${esc(site.seller.address)} · developer ${esc(site.developer.name)}</p>
+    <section class="sheet__contact">
+      <div class="sheet__contact-head"><p class="sheet__kicker">Prodej parcel</p><h2>Ozvěte se nám</h2><p>Rádi vám parcelu č. ${plot.no} ukážeme přímo na místě a provedeme vás rezervací i financováním.</p></div>
+      <div class="sheet__people">${site.contacts.map((p) => `
+        <div class="sheet__person">
+          <img src="${img(p.photo, "s")}" alt="${esc(p.name)}" width="96" height="120">
+          <div><p class="sheet__pname">${esc(p.name)}</p><p class="sheet__prole">${esc(p.role)}</p>
+            <p class="sheet__pline">${esc(p.phone)}</p><p class="sheet__pline">${esc(p.email)}</p></div>
+        </div>`).join("")}</div>
     </section>
-    <footer class="sheet__foot">Vytištěno ${new Date().toLocaleDateString("cs-CZ")} z webu projektu Pístov. Výměra a umístění jsou orientační podle situačního plánu; konečná výměra a cena se určí podle zápisu v katastru. Ceny vč. DPH.</footer>
+    <footer class="sheet__foot">
+      <div class="sheet__foot-brands"><span class="sheet__logo sheet__logo--sm">${LOGO}</span><img class="sheet__partner sheet__partner--sm" src="${site.seller.logo.darkTrim}" alt="${esc(site.seller.brand)}" width="636" height="267"></div>
+      <div class="sheet__foot-info"><p><b>${esc(site.seller.brand)}</b> · ${esc(site.seller.address)} · ${esc(site.seller.web.replace(/^https?:\/\//, ""))}</p>
+        <p>Developer ${esc(site.developer.name)} · Vytištěno ${new Date().toLocaleDateString("cs-CZ")} z webu projektu Pístov</p>
+        <p class="sheet__fine">Výměra a umístění jsou orientační podle situačního plánu; konečná výměra a cena se určí podle zápisu v katastru. Ceny vč. DPH.</p></div>
+    </footer>
   </article>`;
 
 document.querySelector("[data-print-now]").addEventListener("click", () => print());
