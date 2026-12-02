@@ -103,12 +103,12 @@ export const project = {
   // Intro film – off since the bird's-eye visualisation of 11/2026: the film was made from the previous one and its
   // last frame no longer matches the aerial view. Set introVideo to introFilm once a new film exists.
   introVideo: null,
-  // home hero (studio): the intro film cut in After Effects (podklady/video, v3 12/2026, 46 s) – orbit over the bare plots, plot
+  // home hero (studio): the intro film cut in After Effects (podklady/video, v4 12/2026, 39 s) – orbit over the bare plots, plot
   // lines and numbers, houses rise, house types, back to the bare plots – so it loops seamlessly. No sound.
   // optional quiet instrumental under the home hero – the visitor switches it on (never autoplays). null = no button.
   // track generated in Magnific (original in podklady/audio), 2:13, fade in/out – the client may swap it for their own
   heroMusic: { src: "assets/audio/hero-music.mp3", title: "Klidný instrumentál (Magnific · Google Lyria 3 Pro, 12/2026)" },
-  heroFilm: { hd: "assets/video/hero-loop-1080.mp4?v=3", sd: "assets/video/hero-loop-720.mp4?v=3", poster: "assets/video/hero-loop-poster.webp?v=3" },
+  heroFilm: { hd: "assets/video/hero-loop-1080.mp4?v=4", sd: "assets/video/hero-loop-720.mp4?v=4", poster: "assets/video/hero-loop-poster.webp?v=4" },
   introFilm: {
     src: { hd: "assets/video/intro-1080.mp4", sd: "assets/video/intro-720.mp4" },
     poster: "assets/video/intro-poster.webp",
