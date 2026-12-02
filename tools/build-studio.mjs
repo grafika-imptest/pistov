@@ -23,10 +23,10 @@ const head = (p) => `<!doctype html>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-${p.preload || ""}  <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/app.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/studio.css">
+${p.preload || ""}  <link rel="stylesheet" href="css/tokens.css?v=${V}">
+  <link rel="stylesheet" href="css/app.css?v=${V}">
+  <link rel="stylesheet" href="css/pages.css?v=${V}">
+  <link rel="stylesheet" href="css/studio.css?v=${V}">
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
 </head>`;
 
@@ -38,11 +38,13 @@ ${p.defs ? `  ${defs}\n` : ""}  <header class="topbar" data-topbar></header>
 ${p.main}
   </main>
   <footer data-site-footer></footer>
-${p.after || ""}  <script type="module" src="${p.script}"></script>
+${p.after || ""}  <script type="module" src="${p.script}?v=${V}"></script>
 </body>
 </html>
 `;
 
+// cache-busting stamp for stylesheets and page scripts (GitHub Pages caches ~10 min, browsers longer)
+const V = new Date().toISOString().slice(0, 16).replace(/[^0-9]/g, "");
 const out = [];
 const write = (file, html) => { fs.writeFileSync(`../studio/${file}`, html); out.push(file); };
 fs.mkdirSync("../studio", { recursive: true });

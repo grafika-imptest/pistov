@@ -563,10 +563,11 @@ a.edchoice__opt:hover { background: rgba(244, 239, 227, 0.08); }
 .sheet__slope .slope__fig { grid-column: 2; grid-row: 1 / span 4; }
 .sheet__slope .hint { grid-column: 1 / -1; font-size: 9px; }
 .sheet__slope .slope--na { display: block; }
-.sheet__crop .crop__other { fill: none; stroke: #fff; stroke-opacity: 0.9; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.sheet__crop .crop__sel { fill: rgba(185, 74, 40, 0.42); stroke: #c4372b; stroke-width: 2.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.sheet__crop .crop__no { fill: #fff; font-family: var(--font, sans-serif); font-weight: 600; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: rgba(0, 0, 0, 0.45); stroke-width: 0.12em; stroke-linejoin: round; }
-.sheet__crop .crop__no--sel { stroke: #c4372b; stroke-width: 0.18em; }
+/* same look as the interactive plot map (css/app.css .plot__shape / .plot__no): every plot outlined white, the card's plot red */
+.sheet__crop .crop__other { fill: rgba(244, 239, 227, 0.08); stroke: #fff; stroke-opacity: 0.92; stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sheet__crop .crop__sel { fill: rgba(196, 55, 43, 0.3); stroke: #c4372b; stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sheet__crop .crop__no { fill: #fff; font-family: var(--font, sans-serif); font-weight: 600; text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: rgba(20, 20, 18, 0.7); stroke-width: 0.2em; stroke-linejoin: round; }
+.sheet__crop .crop__no--sel { fill: #c4372b; stroke: #fff; stroke-width: 0.22em; }
 .sheet__crop figcaption { margin-top: 4px; font-size: 10px; color: #666; }
 .sheet__block { margin-bottom: 5mm; }
 .sheet__block h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }

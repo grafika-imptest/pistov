@@ -21,8 +21,8 @@ function crop(key, label) {
   const view = P.views.find((v) => v.id === key), pts = plot.geometry ? plot.geometry[key] : [plot.label[key]];
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
-  const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 60) * 3, w = span, h = span * 0.75;
-  const vx = cx - w / 2, vy = cy - h / 2, fs = (span / 24).toFixed(1);
+  const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys), 60) * 4, w = span, h = span * 0.75;
+  const vx = cx - w / 2, vy = cy - h / 2, fs = (span / 30).toFixed(1);
   const src = view.sources[Math.min(2, view.sources.length - 1)][1];
   const poly = (q) => q.map((p) => p.join(",")).join(" ");
   // neighbours: every other plot whose label falls in (or near) the crop
@@ -34,7 +34,7 @@ function crop(key, label) {
   const shape = plot.geometry ? `<polygon class="crop__sel" points="${poly(pts)}"/>` : `<circle class="crop__sel" cx="${pts[0][0]}" cy="${pts[0][1]}" r="40"/>`;
   const own = `<text class="crop__no crop__no--sel" x="${plot.label[key][0]}" y="${plot.label[key][1]}" font-size="${(fs * 1.25).toFixed(1)}">${plot.no}</text>`;
   return `<figure class="sheet__crop"><svg viewBox="${vx.toFixed(0)} ${vy.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="${label} – parcela č. ${plot.no} a sousední parcely">
-    <image href="${src}" x="0" y="0" width="${view.size[0]}" height="${view.size[1]}" preserveAspectRatio="none"/>${lines}${shape}${nums}${own}</svg><figcaption>${label} · parcela č. ${plot.no} červeně, sousední parcely bíle</figcaption></figure>`;
+    <image href="${src}" x="0" y="0" width="${view.size[0]}" height="${view.size[1]}" preserveAspectRatio="none"/>${lines}${shape}${nums}${own}</svg><figcaption>${label} · parcela č. ${plot.no} červeně</figcaption></figure>`;
 }
 
 const s = STATUS[plot.status], dims = plotDims(P, plot);
