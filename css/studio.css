@@ -51,7 +51,7 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 .eyebrow { font-family: var(--s-mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.08em; color: var(--s-mute); }
 .h2, .h3, .pagehero__title, .article__title { font-family: var(--s-display); font-weight: 500; letter-spacing: -0.035em; }
 .h2 { line-height: 1; max-width: 18ch; }
-.h2 em, .s-h2 em { font-style: normal; color: var(--s-mute); }
+.h2 em, .s-h2 em { font-style: normal; color: inherit; } /* 12/2026: no greyed words in headings – same as the home page */
 .lead { color: var(--s-ink-2); line-height: 1.55; }
 .note { font-family: var(--s-mono); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--s-accent); }
 .muted { color: var(--s-mute); }

@@ -367,7 +367,7 @@ html.has-menu { overflow: hidden; }
 .fincard { position: relative; padding: clamp(28px, 3.5vw, 48px); border-radius: var(--r-md); background: var(--night); color: var(--paper); overflow: hidden; }
 .fincard .eyebrow { color: rgba(244, 239, 227, 0.55); }
 .fincard .h2 { color: var(--paper); max-width: 14ch; }
-.fincard .h2 em { color: rgba(244, 239, 227, 0.55); }
+.fincard .h2 em { color: inherit; }
 .fincard p { color: rgba(244, 239, 227, 0.8); }
 .fincard ol { list-style: none; margin: var(--s5) 0 var(--s6); padding: 0; display: grid; gap: 10px; counter-reset: f; }
 .fincard li { counter-increment: f; display: grid; grid-template-columns: 34px 1fr; align-items: baseline; padding-bottom: 10px; border-bottom: 1px solid rgba(244, 239, 227, 0.12); }
@@ -554,7 +554,10 @@ a.edchoice__opt:hover { background: rgba(244, 239, 227, 0.08); }
 .sheet__slope .slope__fig { grid-column: 2; grid-row: 1 / span 4; }
 .sheet__slope .hint { grid-column: 1 / -1; font-size: 9px; }
 .sheet__slope .slope--na { display: block; }
-.sheet__crop:not(.sheet__situ) polygon, .sheet__crop:not(.sheet__situ) circle { fill: rgba(185, 74, 40, 0.35); stroke: #b94a28; stroke-width: 6; vector-effect: non-scaling-stroke; }
+.sheet__crop .crop__other { fill: none; stroke: #fff; stroke-opacity: 0.9; stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sheet__crop .crop__sel { fill: rgba(185, 74, 40, 0.42); stroke: #c4372b; stroke-width: 2.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sheet__crop .crop__no { fill: #fff; font-family: var(--font, sans-serif); font-weight: 600; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: rgba(0, 0, 0, 0.45); stroke-width: 0.12em; stroke-linejoin: round; }
+.sheet__crop .crop__no--sel { stroke: #c4372b; stroke-width: 0.18em; }
 .sheet__crop figcaption { margin-top: 4px; font-size: 10px; color: #666; }
 .sheet__block { margin-bottom: 5mm; }
 .sheet__block h2 { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }

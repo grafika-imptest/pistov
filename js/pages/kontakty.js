@@ -26,7 +26,7 @@ document.querySelector("[data-contacts]").innerHTML = `
     </figure>
   </div>
   <div class="wrap contacts__form" id="formular">
-    <div><p class="eyebrow">Poptávka</p><h2 class="h2">Napište <em>nám</em></h2><p class="lead">Konkrétní parcelu si můžete vybrat v <a class="link" href="index.html#explorer">interaktivní lokalitě</a> – volbu pak doplníme do poptávky za vás.</p></div>
+    <div><p class="eyebrow">Poptávka</p><h2 class="h2">Napište nám</h2><p class="lead">Konkrétní parcelu si můžete vybrat v <a class="link" href="index.html#explorer">interaktivní lokalitě</a> – volbu pak doplníme do poptávky za vás.</p></div>
     <form class="form" novalidate data-contact-form>
       <div class="field"><label for="k-name">Jméno a příjmení <span aria-hidden="true">*</span></label><input id="k-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="field__err" id="e-name"></p></div>
       <div class="field-row">

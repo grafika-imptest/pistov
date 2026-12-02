@@ -17,7 +17,7 @@ document.querySelector("[data-builder]").innerHTML = `
 
   <section class="section section--tight" aria-labelledby="sz-pistov">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">V Pístově</p><h2 class="h2" id="sz-pistov">Parcely připravené <em>ke stavbě domu</em></h2></div>
+      <div class="sechead"><div><p class="eyebrow">V Pístově</p><h2 class="h2" id="sz-pistov">Parcely připravené ke stavbě domu</h2></div>
         <p class="lead">${esc(B.lead)}</p></div>
       <ol class="devvalues">${B.pistov.map((v, i) => `<li><span class="devvalues__no">${i + 1}</span><h3>${esc(v.title)}</h3><p>${esc(v.text)}</p></li>`).join("")}</ol>
     </div>
@@ -33,7 +33,7 @@ document.querySelector("[data-builder]").innerHTML = `
 
   <section class="section section--tight" aria-labelledby="sz-refs">
     <div class="wrap">
-      <div class="sechead"><div><p class="eyebrow">Reference</p><h2 class="h2" id="sz-refs">Postavili <em>na Vysočině</em></h2></div>
+      <div class="sechead"><div><p class="eyebrow">Reference</p><h2 class="h2" id="sz-refs">Postavili na Vysočině</h2></div>
         <p class="lead">Výběr z realizovaných staveb. Celý přehled najdete na webu zeleny.cz.</p></div>
       <ul class="devprojects">${B.projects.map((p) => `
         <li><a href="https://www.zeleny.cz/realizovane-projekty" target="_blank" rel="noopener">
