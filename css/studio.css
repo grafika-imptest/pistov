@@ -908,3 +908,6 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 .ed-studio .poptavka .ecard__facts dt, .ed-studio .poptavka .ecard .eyebrow { color: rgba(255, 255, 255, 0.78); }
 .ed-studio .poptavka .ecard__title, .ed-studio .poptavka .ecard__facts dd, .ed-studio .poptavka .ecard .link, .ed-studio .poptavka .muted { color: #fff; }
 .ed-studio .poptavka .ecard { border-color: rgba(255, 255, 255, 0.35); }
+/* selected-plot card under the photos: black block for contrast on the red band */
+.ed-studio .poptavka .ecard { border-color: var(--s-dark); background: var(--s-dark); }
+.ed-studio .poptavka .ecard__body { background: var(--s-dark); }
