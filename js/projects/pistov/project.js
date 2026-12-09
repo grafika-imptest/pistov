@@ -7,11 +7,13 @@ import { houseVariants } from "./houseVariants.js";
 import { plotHouseCompatibility } from "./plotHouseCompatibility.js";
 import { demoStatusOverrides } from "./statusOverrides.demo.js";
 import { panoramas as dronePanoramas, PLAN_GEOREF } from "./panoramas.generated.js";
+import { VIZ_PLOTS } from "./pano-viz-plots.generated.js";
 
 // 360° visualisation of the prepared plots (client 11/2026) – rendered from station stred-60, same heading,
-// so the plot projection of the drone panorama applies unchanged. Shown first; the drone shot stays as "Dnes".
+// but from its own virtual camera over the terrain – so its plot outlines are traced onto the painted lines
+// (tools/fit-pano-viz-pose.mjs → vizPlots, [yaw°, pitch°] per corner). Shown first; the drone shot stays as "Dnes".
 const PANO_VIZ = { "stred-60": { 1024: "assets/pano/stred-60-viz-1024.webp", 4096: "assets/pano/stred-60-viz-4096.webp", 8192: "assets/pano/stred-60-viz-8192.webp" } };
-const panoramas = dronePanoramas.map((s) => (PANO_VIZ[s.id] ? { ...s, future: PANO_VIZ[s.id] } : s));
+const panoramas = dronePanoramas.map((s) => (PANO_VIZ[s.id] ? { ...s, future: PANO_VIZ[s.id], vizPlots: VIZ_PLOTS[s.id] } : s));
 
 const IMG = "assets/img/";
 

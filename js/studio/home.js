@@ -38,16 +38,25 @@ const count = (st) => plots.filter((p) => p.status === st).length;
 // hero composition: compact by default; ?hero=puvodni shows the previous big claim for comparison
 if (new URLSearchParams(location.search).get("hero") === "puvodni") $("[data-s-hero]")?.classList.remove("s-hero--compact");
 
-// ---------- hero music: off until the visitor switches it on; fades in/out, pauses with a hidden tab ----------
+// ---------- hero music: plays from the start (návrh); the visitor mutes it with the button.
+// Browsers block sound before the first interaction – then it starts on the first click / key / scroll.
 {
   const btn = $("[data-s-music]"), M = P.heroMusic;
   if (btn && M?.src) {
-    const a = new Audio(M.src); a.loop = true; a.preload = "none"; a.volume = 0;
-    const label = btn.querySelector("[data-s-music-label]"); let on = false, fade;
+    const a = new Audio(M.src); a.loop = true; a.preload = "auto"; a.volume = 0;
+    const label = btn.querySelector("[data-s-music-label]"); let on = true, fade, muted = false;
     const ramp = (to, done) => { clearInterval(fade); fade = setInterval(() => { const v = a.volume + (to > a.volume ? 0.02 : -0.03); if ((to > a.volume) ? v >= to : v <= to) { a.volume = to; clearInterval(fade); done?.(); } else a.volume = Math.max(0, Math.min(1, v)); }, 50); };
-    const set = (v) => { on = v; btn.setAttribute("aria-pressed", v); btn.classList.toggle("is-on", v); label.textContent = v ? "Vypnout hudbu" : "Pustit hudbu"; if (v) { a.play().then(() => ramp(0.35)).catch(() => set(false)); } else ramp(0, () => a.pause()); };
-    btn.hidden = false;
-    btn.addEventListener("click", () => set(!on));
+    const ui = () => { btn.setAttribute("aria-pressed", String(!on)); btn.classList.toggle("is-on", on); label.textContent = on ? "Ztlumit hudbu" : "Pustit hudbu"; };
+    const start = () => a.play().then(() => { ramp(0.35); return true; }).catch(() => false);
+    const set = (v) => { on = v; ui(); if (v) start(); else ramp(0, () => a.pause()); };
+    btn.hidden = false; ui();
+    btn.addEventListener("click", (e) => { e.stopPropagation(); muted = on; set(!on); });
+    // autoplay attempt; if blocked, start with the first gesture anywhere on the page (unless muted meanwhile)
+    start().then((ok) => {
+      if (ok) return;
+      const go = () => { ["pointerdown", "keydown", "wheel", "touchstart"].forEach((t) => removeEventListener(t, go, true)); if (on && !muted) start(); };
+      ["pointerdown", "keydown", "wheel", "touchstart"].forEach((t) => addEventListener(t, go, { capture: true, passive: true }));
+    });
     document.addEventListener("visibilitychange", () => { if (!on) return; if (document.hidden) a.pause(); else a.play().catch(() => {}); });
   }
 }
@@ -131,11 +140,14 @@ $("[data-s-contact]").innerHTML = site.contacts.map((p) => `<span><b>${esc(p.nam
 {
   const toNabidka = (q) => (location.href = new URL(`studio/nabidka.html${q}`, document.baseURI).href);
   new PanoTeaser($("[data-pano-teaser]"), { project: P, statusOf: (p) => p.status, scrollToExplorer() {}, openPano: (id) => toNabidka(`?pohled=pano&stanoviste=${id}`) });
-  const list = poiList().filter((p) => p.featured);
-  $("[data-s-access]").innerHTML = access.map(pictoItem).join("");
-  $("[data-s-pois]").innerHTML = list.map(poiPicto).join("");
-  $("[data-s-pois-note]").textContent = pois.note;
-  mountLocationMap($("[data-s-map]"), { zoom: 15.5, color: "#b94a28", pois: list });
+  // teaser route: Pístov → places by minutes by car (from the POI data, e.g. "2 min autem")
+  const route = $("[data-s-route]");
+  if (route) {
+    const stops = pois.items.map((p) => ({ name: p.name.split(",")[0], min: +(/(\d+)\s*min/.exec(p.info || "") || [])[1] })).filter((s) => s.min).sort((x, y) => x.min - y.min);
+    const max = Math.max(...stops.map((s) => s.min));
+    route.innerHTML = `<span class="s-route__line"></span><span class="s-route__stop s-route__stop--home" style="--x:0%"><i></i><b>Pístov</b></span>` +
+      stops.map((s) => `<span class="s-route__stop" style="--x:${(s.min / max) * 100}%"><i></i><b>${esc(s.name)}</b><small>${s.min} min autem</small></span>`).join("");
+  }
 }
 renderHomeTeasers();
 reveal(); parallax(); countUp(); lazyLoops();

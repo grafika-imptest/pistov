@@ -53,7 +53,10 @@ export class PanoramaViewer {
     const prev = this.station;
     this.station = st;
     // a visualised panorama has the plot lines painted in – the projected outlines only fill on hover / selection
-    this.root.classList.toggle("pano--painted", String(st.id).endsWith(":future"));
+    const painted = String(st.id).endsWith(":future");
+    this.root.classList.toggle("pano--painted", painted);
+    // outlines traced on the painted lines of the visualisation: corners as [yaw°, pitch°] of the texture
+    this._viz = painted && st.vizPlots ? st.vizPlots : null;
     this._prepareOverlay();
     if (view) Object.assign(this, { yaw: view.yaw ?? this.yaw, pitch: view.pitch ?? this.pitch, fov: view.fov ?? this.fov });
     this.root.classList.add("is-loading");
@@ -92,6 +95,13 @@ export class PanoramaViewer {
   }
   /** angular position of a plot as seen from the current station */
   _plotAngles(plot) {
+    const va = this._viz?.[plot.id];
+    if (va) {
+      const ds = va.map((a) => this._dir(a)), c = ds.reduce((s, d) => [s[0] + d[0], s[1] + d[1], s[2] + d[2]], [0, 0, 0]), l = Math.hypot(...c);
+      const cy = (Math.atan2(c[0], c[2]) / D2R + 360) % 360, cp = Math.asin(c[1] / l) / D2R;
+      const ext = Math.max(...ds.map((d) => Math.acos(Math.min(1, (d[0] * c[0] + d[1] * c[1] + d[2] * c[2]) / l)) / D2R)) * 2;
+      return { yaw: cy, pitch: cp, extent: ext, distance: this.station.altitude / Math.tan(Math.max(0.05, -cp * D2R)) };
+    }
     const pts = this._plotM.get(plot.id); if (!pts) return null;
     const s = this.station.enu, h = this.station.altitude;
     const c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]);
@@ -185,6 +195,9 @@ export class PanoramaViewer {
     this.svg.append(gP, gS, gL);
   }
 
+  /** texture direction [yaw° rel. centre column, pitch°] → world unit vector (x east, y up, z north) */
+  _dir([yaw, pitch]) { const b = yaw * D2R + this.station.heading * D2R, e = pitch * D2R; return [Math.sin(b) * Math.cos(e), Math.sin(e), Math.cos(b) * Math.cos(e)]; }
+  _camDir(b, d) { const k = 1000; return [k * (d[0] * b.R[0] + d[1] * b.R[1] + d[2] * b.R[2]), k * (d[0] * b.U[0] + d[1] * b.U[1] + d[2] * b.U[2]), k * (d[0] * b.F[0] + d[1] * b.F[1] + d[2] * b.F[2])]; }
   /** world point (metres east/north, height 0 = take-off ground) → screen px, with near-plane clipping */
   _cam(b, [e, n], z = 0) {
     const s = this.station.enu, h = this.station.altitude;
@@ -221,6 +234,16 @@ export class PanoramaViewer {
         const [x, y] = this._scr(b, c); const r = Math.max(5, Math.min(16, 900 / c[2]));
         n.path.setAttribute("d", `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`);
         this._label(n, x, y, c[2]);
+        continue;
+      }
+      const va = this._viz?.[id];
+      if (va) {
+        const cam = this._clip(va.map((a) => this._camDir(b, this._dir(a))));
+        if (cam.length < 3) { n.path.setAttribute("d", ""); n.label.setAttribute("visibility", "hidden"); continue; }
+        n.path.setAttribute("d", cam.map((c) => this._scr(b, c)).map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("") + "Z");
+        const ds = va.map((a) => this._dir(a)), cd = ds.reduce((s, d) => [s[0] + d[0] / ds.length, s[1] + d[1] / ds.length, s[2] + d[2] / ds.length], [0, 0, 0]);
+        const cc = this._camDir(b, cd), dist = this.station.altitude / Math.max(0.05, -cd[1]);
+        if (cc[2] > 1) { const [x, y] = this._scr(b, cc); this._label(n, x, y, dist); } else n.label.setAttribute("visibility", "hidden");
         continue;
       }
       const cam = this._clip(pts.map((p) => this._cam(b, p)));

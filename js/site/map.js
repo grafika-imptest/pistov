@@ -34,7 +34,7 @@ export function mountLocationMap(el, { zoom = 16, color = "#c4372b", pois = null
         .bindPopup(`<b>Pístov</b><br>Pozemky a rodinné domy<br><a href="index.html#explorer">Prozkoumat lokalitu →</a>`);
       // numbered points of interest; the view fits the site and all of them
       if (pois?.length) {
-        pois.forEach((p, i) => L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "mappoi", html: `<span>${poiIcon(p.icon)}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }), title: p.name })
+        pois.forEach((p, i) => L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "mappoi", html: `<span style="--i:${i}">${poiIcon(p.icon)}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] }), title: p.name })
           .addTo(map).bindPopup(`<b>${p.name}</b><br>${p.cat} · ${p.km.toLocaleString("cs-CZ")} km vzdušnou čarou`));
         map.fitBounds(L.latLngBounds([[lat, lon], ...pois.map((p) => [p.lat, p.lon])]), { padding: [36, 36] });
       }

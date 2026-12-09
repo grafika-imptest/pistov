@@ -20,7 +20,8 @@
   --s-fs-h3: clamp(1.25rem, 1.05rem + 0.6vw, 1.6rem);
   --s-fs-lead: clamp(1.06rem, 0.98rem + 0.35vw, 1.3rem);
   /* space & motion */
-  --s-margin: clamp(20px, 4vw, 64px);
+  /* side margin; on very wide screens it grows so content stays within ~1840 px (full-bleed media unaffected) */
+  --s-margin: max(clamp(20px, 4vw, 64px), calc((100vw - 1840px) / 2));
   --s-col-gap: clamp(16px, 2vw, 32px);
   --s-pad: clamp(64px, 7vw, 112px);
   --s-ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -911,3 +912,249 @@ body { background: var(--s-bg); color: var(--s-ink); font-family: var(--s-text);
 /* selected-plot card under the photos: black block for contrast on the red band */
 .ed-studio .poptavka .ecard { border-color: var(--s-dark); background: var(--s-dark); }
 .ed-studio .poptavka .ecard__body { background: var(--s-dark); }
+
+/* ---------- HP: locality as a quiet teaser for the Lokalita page (12/2026) ---------- */
+.s-loctease { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; align-items: center; gap: clamp(20px, 3vw, 48px);
+  margin-top: clamp(28px, 3.5vw, 48px); padding-top: clamp(20px, 2.4vw, 28px); padding-bottom: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid var(--s-line); border-bottom: 1px solid var(--s-line); color: var(--s-ink); text-decoration: none; }
+.s-loctease__head { display: grid; gap: 6px; }
+.s-loctease__head .s-label { margin: 0; }
+.s-loctease__title { font-family: var(--s-display); font-weight: 500; font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.35rem); letter-spacing: -0.02em; line-height: 1.25; color: var(--s-ink-2); }
+.s-loctease__more { font-size: 0.9375rem; font-weight: 500; white-space: nowrap; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: color 200ms; }
+.s-loctease:hover .s-loctease__more { color: var(--s-accent); }
+.s-loctease__route { position: relative; display: block; height: 58px; margin: 0 40px 0 6px; }
+.s-route__line { position: absolute; left: 0; right: 0; top: 14px; height: 1px; background: repeating-linear-gradient(90deg, var(--s-mute) 0 6px, transparent 6px 11px); opacity: 0.55; transform-origin: left; transition: transform 1400ms var(--s-ease); }
+.s-route__stop { position: absolute; left: var(--x); top: 0; transform: translateX(-6px); display: grid; justify-items: start; gap: 2px; font-size: 0.75rem; line-height: 1.2; white-space: nowrap; color: var(--s-mute); }
+.s-route__stop i { width: 9px; height: 9px; margin: 10px 0 6px 2px; border-radius: 50%; background: var(--s-bg); border: 1.5px solid var(--s-mute); transition: background 300ms, border-color 300ms; }
+.s-route__stop b { font-weight: 500; color: var(--s-ink-2); }
+.s-route__stop small { font-family: var(--s-mono); font-size: 0.625rem; letter-spacing: 0.04em; }
+.s-route__stop--home i { background: var(--s-accent); border-color: var(--s-accent); }
+.s-route__stop--home b { color: var(--s-accent); }
+.s-loctease:hover .s-route__stop i { border-color: var(--s-accent); }
+/* the line draws itself when the teaser comes into view */
+.s-motion .s-loctease:not(.is-in) .s-route__line { transform: scaleX(0); }
+@media (max-width: 899px) {
+  .s-loctease { grid-template-columns: 1fr; }
+  .s-loctease__route { height: auto; margin: 4px 0 0; display: grid; gap: 10px; }
+  .s-route__line { top: 0; bottom: 0; left: 6px; right: auto; width: 1px; height: auto; background: repeating-linear-gradient(180deg, var(--s-mute) 0 6px, transparent 6px 11px); }
+  .s-route__stop { position: relative; left: 0; transform: none; grid-template-columns: 14px auto auto; align-items: center; column-gap: 8px; }
+  .s-route__stop i { margin: 0 0 0 1px; }
+}
+/* last stop's label aligns to the right of its dot, so it never runs into the link; mobile: minutes right after the name */
+.s-route__stop:last-child { transform: translateX(calc(-100% + 7px)); justify-items: end; }
+.s-route__stop:last-child i { margin-right: 1px; }
+@media (max-width: 899px) {
+  .s-route__stop:last-child { transform: none; justify-items: start; }
+  .s-route__stop { grid-template-columns: 14px max-content max-content; }
+}
+
+/* ---------- HP 12/2026: one CTA under the lead, developer heading on two aligned lines ---------- */
+.s-hero--compact .s-hero__row { flex-direction: column; align-items: flex-start; gap: clamp(18px, 2vw, 26px); }
+.s-dev__line { display: block; }
+.s-dev__line small { display: inline-block; min-width: 4.6em; font-size: 0.42em; font-family: var(--s-mono); font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; vertical-align: 0.55em; color: rgba(255, 255, 255, 0.55); }
+@media (max-width: 640px) { .s-dev__line small { display: block; min-width: 0; margin: 0.6em 0 0.2em; vertical-align: 0; } }
+/* financing page FAQ */
+.ed-studio .finfaq { padding-top: clamp(56px, 7vw, 104px); padding-bottom: clamp(56px, 7vw, 104px); }
+/* 12/2026: every photo hero has the same height, so pages do not jump when switching between them */
+.ed-studio .pagehero--photo { height: clamp(560px, 74svh, 780px); min-height: 0; }
+@media (max-width: 760px) { .ed-studio .pagehero--photo { height: auto; min-height: max(100svh, 760px); padding-top: calc(var(--topbar-h) + 40px); } }
+/* 12/2026 spacing pass: the dark contact block of Developer/Prodejce sits right on the footer (no white strip) */
+.ed-studio .pagebody--photo:has(> [data-builder], > [data-seller]) { padding-bottom: 0; }
+/* Domy: the source note gets air before the footer */
+.ed-studio [data-s-houses] > .s-source { margin-top: 0; padding-top: 28px; padding-bottom: clamp(64px, 8vw, 120px); }
+/* Prodejce: founders photo – faces and the logo sit in the upper part, crop from the top on every screen */
+.ed-studio .devfounders img { aspect-ratio: 16 / 9; max-height: none; object-position: 50% 18%; }
+@media (max-width: 760px) { .ed-studio .devfounders img { aspect-ratio: 4 / 3; object-position: 50% 12%; } }
+/* Prodejce: H&V projects – less empty space around the grid, two-line heading */
+.ed-studio .devprojects { margin-top: clamp(28px, 3vw, 44px); row-gap: clamp(28px, 3vw, 40px); }
+.ed-studio .devprojects__img { margin-bottom: 8px; }
+.ed-studio section:has(.devprojects) .sechead .h2 { max-width: 16ch; }
+/* 12/2026 mobile header: the menu button used to be pushed off-screen on phones. Favourites and compare
+   stay reachable from the menu; the header keeps logo, CTA and the menu button. */
+@media (max-width: 600px) { .ed-studio .topbar__partner { display: none; } }
+@media (max-width: 560px) { .ed-studio .topbar__tools a.toolbtn[href*="porovnani"] { display: none; } }
+@media (max-width: 460px) { .ed-studio .topbar__tools a.toolbtn { display: none; } .ed-studio .topbar__tools { gap: 8px; } }
+/* 12/2026 map icons, light motion (suggested by the client's webmaster): after the pin drops, the points of
+   interest pop in one by one; the Pístov pin breathes with a soft ring; icons lift on hover. CSS only. */
+.mappoi span { animation: poi-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(600ms + var(--i, 0) * 90ms); transition: transform 220ms var(--s-ease), box-shadow 220ms; }
+.mappoi:hover span { transform: translateY(-3px) scale(1.12); box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32); }
+@keyframes poi-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.mappin::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 34px; height: 12px; margin-left: -17px; border-radius: 50%; border: 2px solid var(--s-accent); opacity: 0; animation: pin-ring 2.6s ease-out 1.2s infinite; pointer-events: none; }
+@keyframes pin-ring { 0% { transform: scale(0.4); opacity: 0.7; } 80%, 100% { transform: scale(2.2); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mappoi span, .mappin::after { animation: none; } }
+/* Prodejce: founders photo – a name tag under each of them, in the web's type (display name + mono label) */
+.ed-studio .devfounders figcaption { position: absolute; inset: 0; left: 0; bottom: 0; padding: 0; background: none; box-shadow: none; transform: none; pointer-events: none; }
+.devfounders__tag { position: absolute; bottom: clamp(18px, 3vw, 40px); transform: translateX(-50%); display: grid; gap: 4px; padding: 12px 18px 13px; background: var(--s-dark, #0e0f11); color: #fff; border-top: 2px solid var(--s-accent); white-space: nowrap; }
+.devfounders__tag--l { left: 28%; } .devfounders__tag--r { left: 71%; }
+.devfounders__tag small { font-family: var(--s-mono); font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.devfounders__tag b { font-family: var(--s-display); font-weight: 500; font-size: clamp(1rem, 0.8rem + 0.7vw, 1.45rem); letter-spacing: -0.02em; line-height: 1.1; }
+@media (max-width: 760px) {
+  .devfounders__tag { bottom: 12px; padding: 8px 12px 9px; } .devfounders__tag small { display: none; }
+  .devfounders__tag--l { left: 25%; } .devfounders__tag--r { left: 73%; }
+}
+
+/* =====================================================================================
+   SPACING SYSTEM (12/2026 audit). One scale for the whole studio edition:
+   --sp-section  vertical padding of a page section
+   --sp-block    space between big blocks inside one section
+   --sp-head     section head (eyebrow + h2 + lead) → its content
+   --sp-stack    heading → paragraph / small groups
+   --sp-card     inner padding of cards
+   ===================================================================================== */
+:root {
+  --sp-section: clamp(64px, 7vw, 112px);
+  --sp-block: clamp(40px, 5vw, 80px);
+  --sp-head: clamp(28px, 3.4vw, 56px);
+  --sp-stack: clamp(12px, 1.2vw, 18px);
+  --sp-card: clamp(18px, 1.8vw, 28px);
+}
+/* section heads always keep a distance from what follows (cards, grids, plans were glued to the lead) */
+.ed-studio .sechead:not(:last-child) { margin-bottom: var(--sp-head); }
+.ed-studio .sechead + * { margin-top: 0; }
+/* photo heroes: never clip the stats strip on short or zoomed windows – the height is a minimum */
+.ed-studio .pagehero--photo { height: auto; min-height: clamp(560px, 74svh, 780px); }
+/* contact cards: the portrait fills the card's full height, flush to the edge; text gets even padding */
+.person { gap: 0; padding: 0; align-items: stretch; overflow: hidden; }
+.person > :not(.person__photo) { padding: var(--sp-card); align-self: center; }
+.person__photo { width: 100%; height: 100%; min-height: 140px; }
+.person--wide .person__photo { width: 100%; height: 100%; min-height: 188px; }
+@media (max-width: 760px) { .person__photo { width: 100%; height: 100%; min-height: 120px; } .person > :not(.person__photo) { padding: 16px; } }
+/* Prodejce services: photo on the left over three rows, six text cards next to it in 2 columns × 3 rows */
+.ed-studio .devservices { margin-top: 0; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); }
+.ed-studio .devservice--photo { grid-row: span 3; }
+.ed-studio .devservice { padding: var(--sp-card); display: flex; flex-direction: column; }
+.ed-studio .devservice h3 { margin: 0 0 var(--sp-stack); }
+.ed-studio .devservice p { margin: 0; }
+.ed-studio .devservice .link { margin-top: auto; padding-top: 12px; align-self: flex-start; }
+@media (max-width: 899px) { .ed-studio .devservices { grid-template-columns: 1fr 1fr; } .ed-studio .devservice--photo { grid-row: auto; grid-column: 1 / -1; } .ed-studio .devservice--photo img { aspect-ratio: 16 / 9; min-height: 0; } }
+@media (max-width: 560px) { .ed-studio .devservices { grid-template-columns: 1fr; } }
+.ed-studio .devservice--photo { padding: 0; background: none; border: 0; }
+/* founders photo follows the contacts section directly – the section padding is the gap */
+.ed-studio .devfounders { margin-top: 0; }
+.ed-studio .finfaq { padding-bottom: 0; }
+/* HP: the quiet locality strip does not need a full section gap before the dark block */
+.s-loc { padding-bottom: var(--sp-block); }
+/* text-only page heads (FAQ, Aktuality, Galerie, legal…): less dead space above, the lead sits just under the title */
+.ed-studio .pagehero:not(.pagehero--photo):not(.pagehero--compact) { padding: calc(var(--topbar-h) + clamp(40px, 5vw, 88px)) 0 clamp(36px, 4vw, 64px); }
+.ed-studio .pagehero:not(.pagehero--photo):not(.pagehero--compact) .pagehero__grid:not(.pagehero__grid--map) .lead { margin-top: clamp(8px, 1vw, 16px); }
+/* one vertical rhythm for all content sections of the subpages (was 86 px here, 112 px on the home page) */
+.ed-studio .section, .ed-studio .section--tight { padding-top: var(--sp-section); padding-bottom: var(--sp-section); }
+.ed-studio .pagebody > .section:first-child, .ed-studio .pagebody > div > .section:first-child { padding-top: var(--sp-section); }
+.ed-studio .pagebody.pagebody--photo { padding-top: clamp(40px, 5vw, 72px); }
+.ed-studio .pagebody.pagebody--photo:has(> [data-builder], > [data-seller]) { padding: 0; }
+/* Financování: the blocks follow one another at one block distance */
+.ed-studio [data-financing] .plan, .ed-studio .finhelp, .ed-studio .findocs { margin-bottom: var(--sp-block); }
+.ed-studio .calcwrap { margin-top: var(--sp-section); }
+.ed-studio .finfaq { padding-top: var(--sp-section); }
+/* Lokalita: map → story → access lists on the block rhythm */
+.ed-studio .lokmap { margin-bottom: var(--sp-block); }
+.ed-studio .lokstory { margin-bottom: var(--sp-block); }
+/* numbered steps: one rhythm, and on phones the list is compact (each step was followed by ~100 px of air) */
+.ed-studio .steps--six { row-gap: var(--sp-block); column-gap: clamp(20px, 3vw, 48px); }
+.ed-studio .step h3 { margin: 6px 0 var(--sp-stack); }
+.ed-studio .step p { margin: 0; }
+@media (max-width: 560px) { .ed-studio .steps--six { row-gap: 28px; } .ed-studio .step { padding-top: 16px; } }
+/* Lokalita picto cards: headings keep their distance; on phones the big cards turn into compact rows (icon left) */
+.ed-studio .lokpage h2, .ed-studio .lokpage h3 { margin-bottom: var(--sp-stack); }
+.picto--big { margin-bottom: var(--sp-block); }
+@media (max-width: 560px) {
+  .picto--big { gap: 8px; }
+  .picto--big .picto__item { grid-template-columns: 44px minmax(0, 1fr); row-gap: 2px; column-gap: 14px; padding: 14px 16px; align-items: center; }
+  .picto--big .picto__ic { grid-row: span 2; width: 44px; height: 44px; margin: 0; }
+  .picto--big .picto__ic svg { width: 22px; height: 22px; }
+  .picto--big .picto__item b { font-size: 1.05rem; }
+}
+/* 12/2026 v2: subpage photo heroes are always one screen tall (like the home page), so every subpage starts
+   identically – the content (title, lead, stats) sits at the bottom. Capped for very tall screens. */
+.ed-studio .pagehero--photo { height: auto; min-height: clamp(600px, 100svh, 1080px); }
+@media (max-width: 760px) { .ed-studio .pagehero--photo { min-height: max(100svh, 760px); } }
+/* founders name tags sit higher – at waist level, next to the crossed arms */
+.devfounders__tag { bottom: 30%; }
+@media (max-width: 760px) { .devfounders__tag { bottom: 22%; } }
+/* founders name tags v3 (client sketch): white box with black text, beside each of them at shoulder height */
+.devfounders__tag { bottom: auto; transform: none; background: #fff; color: var(--s-ink); box-shadow: 0 10px 30px rgba(13, 14, 13, 0.12); }
+.devfounders__tag small { color: var(--s-mute); }
+.devfounders__tag--l { left: 7.8%; top: 39%; }
+.devfounders__tag--r { left: auto; right: 8%; top: 44%; }
+@media (max-width: 760px) {
+  .devfounders__tag { top: auto; bottom: 10px; }
+  .devfounders__tag--l { left: 10px; } .devfounders__tag--r { right: 10px; }
+}
+
+/* location teaser without the hairlines above and below */
+.s-loctease { border-top: 0; border-bottom: 0; }
+
+/* ===== responsive audit 12/2026 ===== */
+/* 320 px: header (logo + CTA + menu) must fit without pushing the menu button off-screen */
+@media (max-width: 359px) {
+  .ed-studio .topbar { gap: 6px; }
+  .ed-studio .brand__logo { height: 20px; }
+  .ed-studio .topbar__tools { gap: 2px; }
+  .ed-studio .topbar__cta { padding: 0 10px; font-size: 0.75rem; }
+}
+/* status filter tiles in the offer panel: stack swatch above the label when the panel is narrow */
+.statusbar { container-type: inline-size; }
+@container (max-width: 380px) {
+  .statusbar__item { grid-template-columns: 1fr; padding: 10px; row-gap: 4px; }
+  .statusbar__item .sw { grid-row: auto; }
+}
+/* no text below 11 px – mono captions were 10 px */
+.s-hero__cap, .s-loc__cap, .s-loc__cap span, .s-plots__note, .s-route__stop small, .ed-studio .filters__label, .ed-studio .filters__hint { font-size: 0.6875rem; }
+/* touch: comfortable tap targets (≥ 40 px) for text links and small controls */
+@media (pointer: coarse) {
+  .ed-studio .s-link, .ed-studio .footer__bottom nav a, .ed-studio .footer__bottom nav .link, .ed-studio .s-cta__contact a, .ed-studio .footer__col li a { display: inline-flex; align-items: center; min-height: 40px; }
+  .ed-studio .footer__col ul { gap: 0; }
+  .ed-studio .footer__bottom nav { display: flex; flex-wrap: wrap; column-gap: 20px; }
+  .ed-studio .s-hero__music { min-height: 40px; }
+  .ed-studio .check input { width: 22px; height: 22px; margin-top: 0; }
+  .ed-studio .panel__grip { min-height: 36px; }
+  .ed-studio .brand { min-height: 40px; display: inline-flex; align-items: center; }
+}
+/* three-item value rows: no orphan on tablets (3 columns instead of 2 + 1) */
+@media (min-width: 561px) and (max-width: 1000px) { .ed-studio .devvalues:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* references on phones: a compact two-column grid instead of six full-width cards */
+@media (max-width: 560px) {
+  .ed-studio .devprojects { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+  .ed-studio .devprojects b { font-size: 0.9375rem; line-height: 1.3; }
+  .ed-studio .devprojects__place { font-size: 0.6875rem; }
+  .ed-studio .devprojects__go { width: 28px; height: 28px; right: 8px; top: 8px; }
+}
+/* news on tablets: the third card would stand alone in a 2-column grid – lay it out across both columns instead */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .ed-studio .newsgrid:not(.newsgrid--page) > :nth-child(3):last-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(20px, 2.4vw, 40px); align-content: start; }
+  .ed-studio .newsgrid:not(.newsgrid--page) > :nth-child(3):last-child .newscard__img { grid-row: 1 / span 6; margin-bottom: 0; }
+}
+/* touch devices of any width: captions and zoom hints that otherwise appear only on hover */
+@media (hover: none) { .gallery__cap, .sheet__zoom { opacity: 1; transform: none; } }
+/* the interactive offer app keeps its overlays close to the screen edge at any width */
+.ed-studio .explorer { --s-margin: clamp(20px, 4vw, 64px); --gutter: clamp(20px, 4vw, 64px); }
+/* legal table on narrow phones: wrap long words, tighter cells */
+@media (max-width: 480px) {
+  .ed-studio .legal__table { table-layout: fixed; }
+  .ed-studio .legal__table th, .ed-studio .legal__table td { padding: 8px 6px; overflow-wrap: anywhere; hyphens: auto; }
+}
+/* long e-mail addresses in person cards never push out of the card */
+.person__lines, .person__lines a { overflow-wrap: anywhere; }
+/* touch: larger hit areas for small inline links without changing the layout (padding offset by negative margin) */
+@media (pointer: coarse) {
+  .ed-studio .crumbs a, .ed-studio a.link, .ed-studio button.link { padding-block: 10px; margin-block: -10px; }
+  .ed-studio .crumbs { row-gap: 12px; }
+  .ed-studio .leaflet-touch .leaflet-bar a { width: 40px; height: 40px; line-height: 40px; }
+}
+/* gallery on phones: two columns (one column made ~50 full-width photos), wide items span both */
+@media (max-width: 520px) {
+  .ed-studio .gallery { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ed-studio .gallery__item.is-wide { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 3 / 2; }
+  .ed-studio .gallery__cap { padding: 22px 8px 6px; font-size: 0.6875rem; }
+}
+/* two-column tile lists: an odd last tile spans the row instead of standing alone */
+@media (min-width: 561px) { .ed-studio .picto:not(.picto--big) > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+/* checkbox must not shrink inside its flex label; ≥ 20 px everywhere, 22 px on touch */
+.ed-studio .check input { flex: none; width: 20px; height: 20px; }
+@media (pointer: coarse) { .ed-studio .check input { width: 22px; height: 22px; } }
+/* remaining 10 px captions → 11 px */
+.ed-studio .s-loc__pano .s-loc__cap span, .ed-studio .devfounders__tag small { font-size: 0.6875rem; }
+/* phone gallery: small tiles get a one-line caption so the photo stays visible */
+@media (max-width: 520px) { .ed-studio .gallery__item:not(.is-wide) .gallery__cap { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 18px 6px 5px; } }
+/* big tiles (Lokalita) on tablets: an odd last tile spans the row too */
+@media (min-width: 561px) and (max-width: 1000px) { .ed-studio .picto--big > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }

@@ -169,7 +169,7 @@ export const seller = {
     { name: "Bydlení za školou", place: "Dačice", note: "5 rodinných domů a 6 bytů", url: "https://bydlenidacice.cz", image: "hv-proj-dacice" },
     { name: "Dům u Hájku", place: "Brno", note: "byty a ateliéry blízko centra", url: "https://dumuhajku.cz", image: "hv-proj-dum-u-hajku" },
     { name: "Rezidence Zahrada", place: "Hrušovany nad Jevišovkou", note: "II. etapa, energetická třída A", url: "https://rezidencezahrada.cz", image: "hv-proj-rezidence-zahrada" },
-    { name: "Bytové domy Zahrádky", place: "Moravské Budějovice", note: "57 bytů 1+kk až 3+kk", url: "https://bytymbudejovice.cz" },
+    { name: "Bytové domy Zahrádky", place: "Moravské Budějovice", note: "57 bytů 1+kk až 3+kk", url: "https://bytymbudejovice.cz", image: "hv-proj-zahradky" },
   ],
   branches: ["Jihlava", "Brno", "Praha", "Olomouc", "Ostrava", "Znojmo", "Žďár nad Sázavou"],
   // photos and logo from hvreality.cz (supplied by the developer's own website)

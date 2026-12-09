@@ -1,6 +1,6 @@
 import { renderChrome } from "../site/chrome.js";
-import { financing } from "../projects/pistov/content.js";
-import { esc } from "../site/ui.js";
+import { financing, faq } from "../projects/pistov/content.js";
+import { esc, accordion, bindAccordion } from "../site/ui.js";
 import { heroStats } from "../site/pagehero.js";
 import { personCard, personByEmail, scheduleItems } from "../site/people.js";
 
@@ -51,7 +51,18 @@ document.querySelector("[data-financing]").innerHTML = `
         <a class="btn btn--red btn--block" href="mailto:zelena@hvreality.cz?subject=Financov%C3%A1n%C3%AD%20parcely%20v%20P%C3%ADstov%C4%9B">Napsat Monice Zelené <span aria-hidden="true">→</span></a>
       </form>
     </div>
+  </div>
+  <div class="wrap finfaq" id="otazky">
+    <div class="sechead sechead--tight"><div><p class="eyebrow">Časté otázky</p><h2 class="h2">Na co se kupující ptají</h2></div><p class="lead">Ceny, platby, harmonogram a pomoc s financováním. <a class="link" href="faq.html">Všechny otázky →</a></p></div>
+    <div class="accordion" data-fin-faq></div>
   </div>`;
+{
+  // FAQ moved here from the homepage (12/2026): prices, payments, schedule, financing help, developer
+  const want = ["Kolik stojí", "Kolik se platí při rezervaci", "Pomůžete mi s financováním", "Jaký je harmonogram", "Kdo je developerem"];
+  const pick = want.map((w) => faq.findIndex((x) => x.q.includes(w))).filter((i) => i >= 0).map((i) => ({ ...faq[i], id: `fin${i}` }));
+  const box = document.querySelector("[data-fin-faq]");
+  box.innerHTML = accordion(pick); bindAccordion(box);
+}
 
 const f = document.querySelector("[data-calc]");
 const num = (s) => Number(String(s).replace(/\s| /g, "").replace(",", ".")) || 0;

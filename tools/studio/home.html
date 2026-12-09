@@ -12,13 +12,12 @@
           <p class="s-hero__lead">Pozemky pro rodinné domy na okraji obce, 6&nbsp;500&nbsp;Kč/m² včetně DPH. Postavíte si dům podle svého – pro inspiraci ukážeme, jak by na parcele mohl stát některý z typových domů.</p>
           <div class="s-actions">
             <a class="s-btn s-btn--accent" href="index.html#explorer">Prohlédnout nabídku <span aria-hidden="true">→</span></a>
-            <a class="s-btn s-btn--glass" href="index.html#domy">Typové domy</a>
           </div>
         </div>
       </div>
       <dl class="s-wrap s-hero__stats" data-s-stats></dl>
       <p class="s-hero__cap">Ilustrační AI animace z vizualizace lokality</p>
-      <button type="button" class="s-hero__music" aria-pressed="false" hidden data-s-music><span class="s-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-s-music-label>Pustit hudbu</span></button>
+      <button type="button" class="s-hero__music" aria-pressed="false" hidden data-s-music><span class="s-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-s-music-label>Ztlumit hudbu</span></button>
     </section>
 
     <!-- ============ 01 OFFER: the map is the stage – filter by price, pick a plot ============ -->
@@ -80,44 +79,19 @@
         <figcaption class="s-loc__cap"><span class="s-loc__drag" aria-hidden="true">⟷ Táhnutím se rozhlédněte</span><span>Vizualizace 360° · 60 m nad středem lokality · připravené parcely</span>
           <button type="button" class="s-btn s-btn--glass s-btn--sm" data-teaser-open>Celé panorama v nabídce <span aria-hidden="true">→</span></button></figcaption>
       </figure>
-      <div class="s-wrap s-loc__grid">
-        <div class="s-loc__head">
-          <p class="s-label">04 — Lokalita</p>
-          <h2 class="s-h2" id="s-loc-title" data-s-lines>Na okraji obce, mezi poli a rybníky.</h2>
-        </div>
-        <ul class="s-loc__facts" data-s-in>
-          <li><b>Navazuje na obec</b><span>Lokalita plynule pokračuje stávající zástavbou Pístova u Jihlavy.</span></li>
-          <li><b>Voda a zeleň</b><span>Z východu ji lemuje soustava rybníků a pás veřejné zeleně.</span></li>
-          <li><b>Mírný svah</b><span>Domy jsou podle řezů terénem osazené do mírně svažitého pozemku.</span></li>
-          <li><b>Rozhlédněte se</b><span>Panorama 360° s vizualizací připravených parcel a šest dronových panoramat dnešního stavu. <a class="s-link" href="index.html?pohled=pano">Otevřít panorama</a></span></li>
-        </ul>
-        <div class="s-loc__map" data-s-map role="region" aria-label="Mapa – Pístov u Jihlavy a body zájmu"></div>
-        <div class="s-loc__pois"><h3 class="s-h3">Dostupnost</h3><ul class="picto" data-s-access></ul>
-          <h3 class="s-h3">V okolí</h3><ul class="picto" data-s-pois></ul>
-          <a class="s-btn s-btn--dark s-pois__all" href="lokalita.html">Lokalita a okolí <span aria-hidden="true">→</span></a></div>
-        <p class="s-source s-loc__note" data-s-pois-note></p>
-      </div>
+      <!-- quiet teaser for the Lokalita page: a "drive" line from the plots, stops placed by minutes by car -->
+      <a class="s-wrap s-loctease" href="lokalita.html" data-s-in>
+        <span class="s-loctease__head"><span class="s-label">04 — Lokalita</span><span class="s-loctease__title" id="s-loc-title">Na okraji obce, mezi poli a rybníky.</span></span>
+        <span class="s-loctease__route" data-s-route aria-hidden="true"></span>
+        <span class="s-loctease__more">Lokalita a okolí <span aria-hidden="true">→</span></span>
+      </a>
     </section>
 
-    <!-- ============ 05 WHY ============ -->
-    <section class="s-section s-why" aria-labelledby="s-why-title">
-      <div class="s-wrap s-head">
-        <p class="s-label">05 — Proč Pístov</p>
-        <h2 class="s-h2" id="s-why-title" data-s-lines>Víte, co kupujete. Ještě než se začne stavět.</h2>
-      </div>
-      <ol class="s-wrap s-why__list">
-        <li data-s-in><svg class="s-why__ic wi wi--house" viewBox="0 0 100 100" aria-hidden="true"><g class="wi__fill"><path d="M18 44 48 20l30 24v34H18Z"/></g><g class="wi__line"><path d="M18 44 48 20l30 24v34H18Z"/><path d="M40 78V58h16v20"/></g><g class="wi__line wi__pencil"><path d="M70 30 84 16l6 6-14 14-9 3Z"/><path d="M80 20l6 6"/></g></svg><span class="s-why__no">01</span><h3>Dům podle svého</h3><p>Na parcele postavíte jakýkoli dům – vlastní projekt nebo od libovolného dodavatele. Typové domy jsou jen inspirace.</p></li>
-        <li data-s-in><svg class="s-why__ic wi wi--square" viewBox="0 0 100 100" aria-hidden="true"><g class="wi__fill"><path d="M16 80V20l60 60Z"/></g><g class="wi__line wi__tri"><path d="M16 80V20l60 60Z"/><path d="M28 68V49l19 19Z"/><path d="M16 32h6M16 44h6M16 56h6M28 80v-6M40 80v-6M52 80v-6"/></g></svg><span class="s-why__no">02</span><h3>Připravené k zasíťování</h3><p>Lokalitu připravuje stavební firma START Zelený – asfaltová komunikace a přípojky elektřiny, vody a kanalizace ke každé parcele.</p></li>
-        <li data-s-in><svg class="s-why__ic wi wi--pano" viewBox="0 0 100 100" aria-hidden="true"><g class="wi__fill"><circle cx="48" cy="50" r="28"/></g><g class="wi__line"><circle cx="48" cy="50" r="28"/><path d="M20 50c0 7 12.5 12 28 12s28-5 28-12"/><path d="M48 22c-7 0-11 12.5-11 28s4 28 11 28"/></g><g class="wi__line wi__orbit"><path d="M84 38a40 40 0 0 1-6 34"/><path d="M73 67l5 6 6-4"/></g></svg><span class="s-why__no">03</span><h3>Dnešní stav na dosah</h3><p>Dronová panoramata 360° s promítnutými hranicemi parcel ukazují, kde přesně budete bydlet.</p></li>
-        <li data-s-in><svg class="s-why__ic wi wi--coins" viewBox="0 0 100 100" aria-hidden="true"><g class="wi__fill"><circle cx="60" cy="48" r="26"/></g><g class="wi__line"><path d="M14 40c0-4 8-7 18-7s18 3 18 7v30c0 4-8 7-18 7s-18-3-18-7Z" fill="#fff"/><path d="M14 40c0 4 8 7 18 7s18-3 18-7M14 50c0 4 8 7 18 7s18-3 18-7M14 60c0 4 8 7 18 7s18-3 18-7"/></g><g class="wi__line wi__coin"><circle cx="60" cy="48" r="26" fill="#fff"/><text x="60" y="54.5" class="wi__txt">Kč</text></g></svg><span class="s-why__no">04</span><h3>Pomoc s financováním</h3><p>S hypotékou a ověřením možností financování pomůže Monika Zelená z Horák & Vetchý. Doplatek kupní ceny až po kolaudaci.</p><a class="s-link" href="financovani.html">Spočítat splátku →</a></li>
-      </ol>
-    </section>
-
-    <!-- ============ 06 DEVELOPER + SELLER ============ -->
+    <!-- ============ 05 DEVELOPER + SELLER ============ -->
     <section class="s-dev s-dark" id="kdo" aria-labelledby="s-dev-title">
       <div class="s-wrap s-head">
-        <p class="s-label s-label--light">06 — Kdo za Pístovem stojí</p>
-        <h2 class="s-h2" id="s-dev-title" data-s-lines>Staví START Zelený. Prodává Horák & Vetchý.</h2>
+        <p class="s-label s-label--light">05 — Kdo za Pístovem stojí</p>
+        <h2 class="s-h2 s-dev__title" id="s-dev-title" data-s-in><span class="s-dev__line"><small>Staví</small> START Zelený.</span><span class="s-dev__line"><small>Prodává</small> Horák &amp; Vetchý.</span></h2>
       </div>
       <div class="s-wrap s-who">
         <article class="s-who__card" data-s-in>
@@ -136,37 +110,19 @@
       </div>
     </section>
 
-    <!-- ============ 07 FINANCING + FAQ ============ -->
-    <section class="s-section s-help" aria-labelledby="s-help-title">
-      <div class="s-wrap s-help__grid">
-        <a class="s-fin" href="financovani.html">
-          <span class="s-fin__img"><img src="assets/img/fin-hero-1000.webp" srcset="assets/img/fin-hero-1000.webp 1000w, assets/img/fin-hero-2000.webp 2000w" sizes="(min-width: 900px) 45vw, 100vw" alt="" loading="lazy" decoding="async"></span>
-          <span class="s-label">07 — Financování</span>
-          <span class="s-h3 s-fin__title">Kolik budete měsíčně splácet?</span>
-          <span class="s-fin__text">Rezervační poplatek 400 000 Kč, doplatek až po kolaudaci. Vzory smluv, kalkulačka splátky a pomoc s hypotékou.</span>
-          <span class="s-link">Spočítat splátku →</span>
-        </a>
-        <div class="s-faq">
-          <h2 class="s-h2 s-faq__title" id="s-help-title">Časté otázky</h2>
-          <div class="accordion" data-hp-faq></div>
-          <a class="s-link" href="faq.html">Všechny otázky →</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ 08 NEWS ============ -->
+    <!-- ============ 06 NEWS ============ -->
     <section class="s-section s-news" aria-labelledby="s-news-title">
       <div class="s-wrap s-head s-head--row">
-        <div><p class="s-label">08 — Aktuality</p><h2 class="s-h2" id="s-news-title">Co je nového</h2></div>
+        <div><p class="s-label">06 — Aktuality</p><h2 class="s-h2" id="s-news-title">Co je nového</h2></div>
         <a class="s-link" href="aktuality.html">Všechny aktuality →</a>
       </div>
       <div class="s-wrap newsgrid" data-hp-news></div>
     </section>
 
-    <!-- ============ 09 CONTACT ============ -->
+    <!-- ============ 07 CONTACT ============ -->
     <section class="s-cta s-dark" aria-labelledby="s-cta-title">
       <div class="s-wrap">
-        <p class="s-label s-label--light">09 — Kontakt</p>
+        <p class="s-label s-label--light">07 — Kontakt</p>
         <h2 class="s-cta__title" id="s-cta-title" data-s-lines>Najděte svou parcelu.</h2>
         <div class="s-cta__row">
           <div class="s-actions"><a class="s-btn s-btn--accent s-btn--lg" href="index.html#explorer">Prohlédnout nabídku <span aria-hidden="true">→</span></a><a class="s-btn s-btn--line-light s-btn--lg" href="kontakty.html#formular">Napsat poptávku</a></div>

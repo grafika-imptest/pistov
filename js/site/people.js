@@ -27,7 +27,9 @@ export const personByEmail = (email) => site.contacts.find((p) => p.email === em
 /** schedule milestones; the first one not yet in the past is marked as the current step */
 export function scheduleItems() {
   const now = new Date(), key = (d) => { const [m, y] = d.split("/").map(Number); return y * 12 + m; };
-  const cur = schedule.findIndex((s) => key(s.date) >= now.getFullYear() * 12 + now.getMonth() + 1);
+  // the phase we are in = the last milestone that has already started (sale since 11/2026 → step 1)
+  const today = now.getFullYear() * 12 + now.getMonth() + 1;
+  const cur = Math.max(0, schedule.reduce((c, s, i) => (key(s.date) <= today ? i : c), -1));
   return schedule.map((s, i) => `<li class="plan__step${i === cur ? " is-now" : ""}${i < cur ? " is-done" : ""}">
     <span class="plan__date">${esc(s.date)}</span><span class="plan__dot" aria-hidden="true"></span>
     <h3 class="plan__title">${esc(s.title)}</h3><p class="plan__text">${esc(s.text)}</p>${i === cur ? '<span class="plan__now">Právě teď</span>' : ""}
